@@ -67,8 +67,7 @@
     return false;
   }
 
-  // Səhifə açılanda: əvvəlki oyun varsa davam et; bu sessiyada giriş artıq göstərilibsə onu keç
+  // Səhifə açılanda: yarımçıq oyun varsa davam et (onda girişi keç); yoxdursa giriş həmişə göstərilir
   const resumed = restore();
-  let seen = false; try{ seen = sessionStorage.getItem('fq_intro_seen') === '1'; sessionStorage.setItem('fq_intro_seen', '1'); }catch(e){}
-  if((resumed || seen || window.__onlineResumed) && window.closeIntro) closeIntro();
+  if((resumed || window.__onlineResumed) && window.closeIntro) closeIntro();
 })();
