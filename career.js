@@ -40,7 +40,7 @@
 
   /* ---- Oyun ---- */
   window.startCareer = function(){
-    const pool = PLAYERS.filter(p => p.clubs && p.clubs.length >= 2);
+    const pool = window.catPool ? catPool('career') : PLAYERS.filter(p => p.clubs && p.clubs.length >= 2);
     C = { players: shuffle(pool).slice(0, Math.min(ROUNDS_N, pool.length)), round: 1, score: 0, hint: 0, over: false, history: [] };
     state = { mode: 'career', players: C.players, scores: [0, 0], history: [] };
     showScreen('careerScreen');
