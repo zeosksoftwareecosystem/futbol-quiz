@@ -119,10 +119,11 @@
   .flash{position:absolute;left:50%;top:50%;width:10px;height:10px;margin:-5px;border-radius:50%;background:rgba(255,236,170,.9);opacity:0;
     animation:flash .7s 1.6s ease-out forwards}
   @keyframes flash{0%{opacity:.9;transform:scale(1)}100%{opacity:0;transform:scale(60)}}
-  .board{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;perspective:600px;position:relative}
-  .board .sp{width:14px}
-  .tile{display:inline-block;width:clamp(30px,8vw,54px);height:clamp(42px,11vw,72px);line-height:clamp(42px,11vw,72px);text-align:center;
-    font-family:'Big Shoulders Display',system-ui,sans-serif;font-weight:900;font-size:clamp(30px,8.5vw,58px);color:#ffcc4d;
+  .board{display:flex;gap:clamp(3px,1vw,6px);padding:0 12px;flex-wrap:wrap;justify-content:center;perspective:600px;position:relative}
+  .board .sp{width:10px}
+  #onlineCodeShow:empty{display:none}
+  .tile{display:inline-block;width:clamp(25px,7vw,54px);height:clamp(38px,10vw,72px);line-height:clamp(38px,10vw,72px);text-align:center;
+    font-family:'Big Shoulders Display',system-ui,sans-serif;font-weight:900;font-size:clamp(26px,7.5vw,58px);color:#ffcc4d;
     background:linear-gradient(#183a28 0 49.5%,#0d2419 50.5% 100%);border-radius:6px;box-shadow:inset 0 0 0 1px #2a5a40,0 8px 18px rgba(0,0,0,.45);
     transform:rotateX(-90deg);transform-origin:50% 50%;animation:flip .45s cubic-bezier(.3,1.6,.5,1) forwards}
   @keyframes flip{to{transform:rotateX(0)}}
