@@ -56,5 +56,4 @@ P('Gordon Banks','banks','1937-12-30†2019-02-12','İngiltərə','*Stok Siti','
 P('Bobby Moore','moore|mur','1941-04-12†1993-02-24','İngiltərə','*Fulhem','Vest Hem; Fulhem','CB',183,6,'Dünya Kuboku (1966, kapitan)');
 P('Dino Zoff','zoff','1942-02-28','İtaliya','*Yuventus','Udineze; Mantova; Napoli; Yuventus','GK',182,1,'Dünya Kuboku (1982), Avro 1968');
 P('Fabio Cannavaro','cannavaro|kannavaro','1973-09-13','İtaliya','*Əl-Əhli Dubay','Napoli; Parma; Inter; Yuventus; Real Madrid; Yuventus; Əl-Əhli Dubay','CB',176,5,'Qızıl Top (2006), Dünya Kuboku (2006)');
-P('Roger Milla','milla','1952-05-20','Kamerun','*Putra Samarinda','Valensyen; Monako; Bastiya; Sent-Etyen; Monpelye','ST',0,9,'Afrika Kuboku (1984, 1988)');
 P('Jari Litmanen','litmanen','1971-02-20','Finlandiya','*HJK','Reipas; MyPa; Ayaks; Barselona; Liverpul; Ayaks; Hansa; Malmö; Lahti; HJK','AM',181,10,'Çempionlar Liqası (1995)');
