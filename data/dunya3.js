@@ -10,7 +10,7 @@ P('Andrew Robertson','robertson|robbo','1994-03-11','Şotlandiya','Tottenhem','K
 P('Scott McTominay','mctominay','1996-12-08','Şotlandiya','Napoli','Mançester Yunayted; Napoli','CM',191,'39, 8','Serie A (2025, ilin oyunçusu), İngiltərə Kuboku (2024)');
 // İspaniya, Portuqaliya
 P('Fermín López','fermin','2003-05-11','İspaniya','Barselona','Barselona; Linares (icarə); Barselona','AM',174,16,'Olimpiya qızılı (2024), La Liqa (2025)');
-P('Álex Grimaldo','grimaldo','1995-09-20','İspaniya','Bayer Leverkuzen','Barselona B; Benfika; Bayer Leverkuzen','LB',171,20,'Bundesliqa (2024, məğlubiyyətsiz), Portuqaliya çempionu (4)');
+P('Álex Grimaldo','grimaldo','1995-09-20','İspaniya','Atletico Madrid','Barselona B; Benfika; Bayer Leverkuzen; Atletico Madrid','LB',171,20,'Bundesliqa (2024, məğlubiyyətsiz), Portuqaliya çempionu (4)');
 P('Alejandro Balde','balde','2003-10-18','İspaniya','Barselona','Barselona','LB',175,3,'La Liqa (2023, 2025)');
 P('João Félix','joao felix|felix','1999-11-10','Portuqaliya','Əl-Nəsr','Benfika; Atletico Madrid; Çelsi (icarə); Barselona (icarə); Çelsi; Milan (icarə); Əl-Nəsr','SS',181,'79, 7, 11, 14','Golden Boy (2019), La Liqa (2021), Millətlər Liqası (2019, 2025)');
 P('Marcos Llorente','llorente','1995-01-30','İspaniya','Atletico Madrid','Real Madrid; Alaves (icarə); Real Madrid; Atletico Madrid','RB',184,14,'La Liqa (2021), Çempionlar Liqası (2017)');
@@ -18,7 +18,7 @@ P('Dani Olmo','olmo','1998-05-07','İspaniya','Barselona','Dinamo Zaqreb; RB Ley
 P('Álvaro Morata','morata','1992-10-23','İspaniya','Komo','Real Madrid; Yuventus; Real Madrid; Çelsi; Atletico Madrid; Yuventus (icarə); Atletico Madrid; Milan; Qalatasaray (icarə); Komo','ST',189,'9, 7','Avro 2024 (kapitan), Çempionlar Liqası (2014, 2017)');
 P('Pau Cubarsí','cubarsi','2007-01-22','İspaniya','Barselona','Barselona','CB',184,'33, 2','La Liqa (2025), Dünya Kuboku (2026)');
 P('Diogo Jota','jota','1996-12-04†2025-07-03','Portuqaliya','*Liverpul','Paços de Ferreyra; Atletico Madrid; Porto (icarə); Vulverhempton; Liverpul','LW',178,20,'Premyer Liqa (2025), Millətlər Liqası (2019, 2025); 2025-ci ildə avtomobil qəzasında həlak oldu');
-P('Gonçalo Ramos','goncalo ramos','2001-06-20','Portuqaliya','PSG','Benfika; PSG','ST',185,9,'Çempionlar Liqası (2025, 2026), Liqa 1');
+P('Gonçalo Ramos','goncalo ramos','2001-06-20','Portuqaliya','Milan','Benfika; PSG; Milan','ST',185,9,'Çempionlar Liqası (2025, 2026), Liqa 1');
 P('Dani Carvajal','carvajal|karvaxal','1992-01-11','İspaniya','Klubsuz (azad agent)','Real Madrid; Bayer Leverkuzen; Real Madrid','RB',173,2,'Çempionlar Liqası (6), Avro 2024');
 P('Fabián Ruiz','fabian ruiz','1996-04-03','İspaniya','PSG','Betis; Elçe (icarə); Napoli; PSG','CM',189,8,'Avro 2024, Çempionlar Liqası (2025, 2026)');
 P('Diogo Costa','diogo costa','1999-09-19','Portuqaliya','Porto','Porto','GK',186,99,'Portuqaliya çempionu (2020, 2022), Millətlər Liqası (2025)');
@@ -33,9 +33,9 @@ P('Rayan Cherki','cherki','2003-08-17','Fransa','Mançester Siti','Lion; Mançes
 P('Jules Koundé','kounde','1998-11-12','Fransa','Barselona','Bordo; Sevilya; Barselona','RB',178,23,'Avropa Liqası (2020), La Liqa (2023, 2025)');
 P('Jérémy Doku','doku','2002-05-27','Belçika','Mançester Siti','Anderlext; Renn; Mançester Siti','LW',173,11,'—');
 P('Donyell Malen','malen','1999-01-19','Niderland','Aston Villa','Arsenal akademiyası; PSV; Borussiya Dortmund; Aston Villa','RW',176,'',''+'Niderland çempionu (2018)');
-P('Youri Tielemans','tielemans','1997-05-07','Belçika','Aston Villa','Anderlext; Monako; Lester; Aston Villa','CM',176,8,'İngiltərə Kuboku (2021, final qolu)');
+P('Youri Tielemans','tielemans','1997-05-07','Belçika','Mançester Yunayted','Anderlext; Monako; Lester; Aston Villa; Mançester Yunayted','CM',176,8,'İngiltərə Kuboku (2021, final qolu)');
 P('Leandro Trossard','trossard','1994-12-04','Belçika','Arsenal','Genk; Brayton; Arsenal','LW',172,19,'Premyer Liqa (2026)');
-P('Yann Sommer','sommer','1988-12-17','İsveçrə','Inter','Bazel; Borussiya Mönxenqladbax; Bayern; Inter','GK',183,1,'Serie A (2024), İsveçrə çempionu (8)');
+P('Yann Sommer','sommer','1988-12-17','İsveçrə','Bryugge','Bazel; Borussiya Mönxenqladbax; Bayern; Inter; Bryugge','GK',183,1,'Serie A (2024), İsveçrə çempionu (8)');
 P('Manuel Akanji','akanji','1995-07-19','İsveçrə','Inter','Vintertur; Bazel; Borussiya Dortmund; Mançester Siti; Inter (icarə)','CB',187,25,'Çempionlar Liqası (2023), Premyer Liqa');
 P('Xherdan Shaqiri','shaqiri|şakiri','1991-10-10','İsveçrə','Bazel','Bazel; Bayern; Inter; Stok Siti; Liverpul; Lion; Çikaqo Fayr; Bazel','AM',169,'23, 10','Çempionlar Liqası (2013, 2019), Bundesliqa (3)');
 P('David Alaba','alaba','1992-06-24','Avstriya','Klubsuz (azad agent)','Bayern; Hoffenheym (icarə); Bayern; Real Madrid','CB',180,'27, 4','Çempionlar Liqası (2013, 2020, 2022, 2024)');
@@ -47,7 +47,7 @@ P('Leroy Sané','sane|leroy sane','1996-01-11','Almaniya','Qalatasaray','Şalke;
 P('Kai Havertz','havertz','1999-06-11','Almaniya','Arsenal','Bayer Leverkuzen; Çelsi; Arsenal','ST',193,29,'Çempionlar Liqası (2021, final qolu)');
 P('Marc-André ter Stegen','ter stegen','1992-04-30','Almaniya','Ayaks (Barselonadan icarə)','Borussiya Mönxenqladbax; Barselona; Jirona (icarə); Ayaks (icarə)','GK',187,1,'Çempionlar Liqası (2015), La Liqa (6)');
 P('Leon Goretzka','goretzka','1995-02-06','Almaniya','Bayern','Boxum; Şalke; Bayern','CM',189,8,'Çempionlar Liqası (2020), Bundesliqa (7)');
-P('Dušan Vlahović','vlahovic','2000-01-28','Serbiya','Yuventus','Partizan; Fiorentina; Yuventus','ST',190,'9, 7','İtaliya Kuboku (2024)');
+P('Dušan Vlahović','vlahovic','2000-01-28','Serbiya','Beşiktaş','Partizan; Fiorentina; Yuventus; Beşiktaş','ST',190,'9, 7','İtaliya Kuboku (2024)');
 P('Federico Chiesa','chiesa|kyeza','1997-10-25','İtaliya','Liverpul','Fiorentina; Yuventus; Liverpul','RW',175,'25, 7, 14','Avro 2020, Premyer Liqa (2025)');
 P('Alessandro Bastoni','bastoni','1999-04-13','İtaliya','Inter','Atalanta; Parma (icarə); Inter','CB',190,95,'Serie A (2021, 2024), Avro 2020');
 P('Sandro Tonali','tonali','2000-05-08','İtaliya','Tottenhem','Breşiya; Milan; Nyukasl; Tottenhem','CM',181,'8, 4','Serie A (2022), İngiltərə Liqa Kuboku (2025)');
@@ -76,7 +76,7 @@ P('Vedat Muriqi','muriqi','1994-04-24','Kosovo','Mayorka','Prişina; Giresunspor
 P('Milot Rashica','rashica','1996-06-28','Kosovo','Beşiktaş','Vitesse; Verder Bremen; Noriç; Qalatasaray (icarə); Beşiktaş','LW',178,'','Türkiyə Kuboku (2024, Beşiktaş)');
 // Ukrayna, Rusiya, Gürcüstan
 P('Oleksandr Zinchenko','zinchenko','1996-12-15','Ukrayna','Arsenal','Ufa; Mançester Siti; PSV (icarə); Arsenal; Nottingem Forest (icarə)','LB',175,35,'Premyer Liqa (4, Siti)');
-P('Mykhailo Mudryk','mudryk','2001-01-05','Ukrayna','Çelsi','Şaxtar; Arsenal Kiyev (icarə); Desna (icarə); Çelsi','LW',175,10,'Ukrayna çempionu');
+P('Mykhailo Mudryk','mudryk','2001-01-05','Ukrayna','Tottenhem','Şaxtar; Arsenal Kiyev (icarə); Desna (icarə); Çelsi; Tottenhem','LW',175,10,'Ukrayna çempionu');
 P('Andriy Lunin','lunin','1999-02-11','Ukrayna','Real Madrid','Dnipro; Zorya; Real Madrid; Leqanes (icarə); Valyadolid (icarə); Oviedo (icarə)','GK',191,13,'Çempionlar Liqası (2022, 2024)');
 P('Artem Dovbyk','dovbyk','1997-06-21','Ukrayna','Roma','Dnipro; Midtyulland; Dnipro-1; Jirona; Roma','ST',189,11,'La Liqa qol kralı (2024)');
 P('Igor Akinfeev','akinfeev','1986-04-08','Rusiya','SSKA Moskva','SSKA Moskva','GK',186,35,'UEFA Kuboku (2005), Rusiya çempionu (6)');
@@ -97,18 +97,18 @@ P('Douglas Luiz','douglas luiz','1998-05-09','Braziliya','Yuventus','Vasko; Man�
 // Şimali Amerika
 P('Christian Pulisic','pulisic','1998-09-18','ABŞ','Milan','Borussiya Dortmund; Çelsi; Milan','RW',177,11,'Çempionlar Liqası (2021)');
 P('Weston McKennie','mckennie','1998-08-28','ABŞ','Yuventus','Şalke; Yuventus; Lids (icarə)','CM',185,16,'İtaliya Kuboku (2024)');
-P('Jonathan David','jonathan david','2000-01-14','Kanada','Yuventus','Gent; Lill; Yuventus','ST',180,30,'Liqa 1 (2021)');
+P('Jonathan David','jonathan david','2000-01-14','Kanada','Atletico Madrid (Yuventusdan icarə)','Gent; Lill; Yuventus; Atletico Madrid (icarə)','ST',180,30,'Liqa 1 (2021)');
 P('Guillermo Ochoa','ochoa|memo','1985-07-13','Meksika','AEL Limassol','Amerika; Ayaçço; Malaqa; Granada; Standard Lyej; Amerika; Salernitana; AVS; AEL Limassol','GK',185,13,'6 Dünya Çempionatında iştirak');
 // Afrika
 P('Victor Boniface','boniface','2000-12-23','Nigeriya','Verder Bremen','Bodø/Glimt; Union SG; Bayer Leverkuzen; Verder Bremen (icarə)','ST',190,22,'Bundesliqa (2024)');
 P('Ademola Lookman','lookman','1997-10-20','Nigeriya','Atalanta','Çarlton; Everton; RB Leypsiq; Fulhem; Lester; Atalanta','LW',174,11,'Avropa Liqası (2024, finalda het-trik), Afrika ilin futbolçusu (2024)');
 P('Pierre-Emerick Aubameyang','aubameyang','1989-06-18','Qabon','Marsel','Milan; Sent-Etyen; Borussiya Dortmund; Arsenal; Barselona; Çelsi; Marsel; Əl-Qadisiyyə; Marsel','ST',187,'17, 14, 10','Afrika ilin futbolçusu (2015), İngiltərə Kuboku (2020)');
-P('Franck Kessié','kessie','1996-12-19','Kot-d’İvuar','Əl-Əhli','Atalanta; Çesena; Milan; Barselona; Əl-Əhli','CM',178,79,'Afrika Kuboku (2024), Serie A (2022)');
+P('Franck Kessié','kessie','1996-12-19','Kot-d’İvuar','Atalanta','Atalanta; Çesena; Milan; Barselona; Əl-Əhli; Atalanta','CM',178,79,'Afrika Kuboku (2024), Serie A (2022)');
 P('Mohammed Kudus','kudus','2000-08-02','Qana','Tottenhem','Nordsjelland; Ayaks; Vest Hem; Tottenhem','RW',177,'14, 20','Niderland çempionu (2021, 2022)');
 P('Nicolas Jackson','nicolas jackson','2001-06-20','Seneqal','Bayern','Vilyarreal; Çelsi; Bayern (icarə)','ST',186,'15, 11','Konfrans Liqası (2025)');
 P('André-Frank Zambo Anguissa','anguissa','1995-11-16','Kamerun','Napoli','Marsel; Fulhem; Vilyarreal (icarə); Napoli','CM',184,99,'Serie A (2023, 2025)');
 P('Bryan Mbeumo','mbeumo','1999-08-07','Kamerun','Mançester Yunayted','Troa; Brentford; Mançester Yunayted','RW',171,19,'—');
-P('Pape Matar Sarr','sarr|pape sarr','2002-09-14','Seneqal','Tottenhem','Metz; Tottenhem','CM',184,29,'Afrika Kuboku (2022), Avropa Liqası (2025)');
+P('Pape Matar Sarr','sarr|pape sarr','2002-09-14','Seneqal','Yuventus (Tottenhemdən icarə)','Metz; Tottenhem; Yuventus (icarə)','CM',184,29,'Afrika Kuboku (2022), Avropa Liqası (2025)');
 P('Idrissa Gueye','gueye|gana','1989-09-26','Seneqal','Everton','Lill; Aston Villa; Everton; PSG; Everton','DM',174,27,'Afrika Kuboku (2022), Liqa 1 (3)');
 P('Ismaël Bennacer','bennacer','1997-12-01','Əlcəzair','Milan','Arsenal; Tur; Empoli; Milan; Marsel (icarə); Dinamo Zaqreb (icarə)','DM',175,4,'Afrika Kuboku (2019, turnirin oyunçusu), Serie A (2022)');
 P('Hakim Ziyech','ziyech','1993-03-19','Mərakeş','Vidad','Heerenveen; Tvente; Ayaks; Çelsi; Qalatasaray; Əl-Duhail; Vidad','RW',180,'22, 10','Çempionlar Liqası (2021), DÇ 4-cü yer (2022)');
@@ -129,7 +129,7 @@ P('Wataru Endo','endo','1993-02-09','Yaponiya','Liverpul','Şonan Bellmare; Urav
 P('Takehiro Tomiyasu','tomiyasu','1998-11-05','Yaponiya','Ayaks','Avispa Fukuoka; Sint-Truiden; Bolonya; Arsenal; Ayaks','RB',188,18,'—');
 P('Daichi Kamada','kamada','1996-08-05','Yaponiya','Kristal Pelas','Saqan Tosu; Ayntraxt Frankfurt; Latsio; Kristal Pelas','AM',184,18,'Avropa Liqası (2022), İngiltərə Kuboku (2025)');
 P('Kim Min-jae','kim min jae','1996-11-15','Cənubi Koreya','Bayern','Gyeongju; Jeonbuk; Beijing Guoan; Fənərbaxça; Napoli; Bayern','CB',190,'3, 4','Serie A (2023, ən yaxşı müdafiəçi), Bundesliqa (2025)');
-P('Lee Kang-in','lee kang in','2001-02-19','Cənubi Koreya','PSG','Valensiya; Mayorka; PSG','AM',173,19,'Çempionlar Liqası (2025), Liqa 1');
+P('Lee Kang-in','lee kang in','2001-02-19','Cənubi Koreya','Atletico Madrid','Valensiya; Mayorka; PSG; Atletico Madrid','AM',173,19,'Çempionlar Liqası (2025), Liqa 1');
 P('Hwang Hee-chan','hwang hee chan','1996-01-26','Cənubi Koreya','Vulverhempton','Pohang; Zalsburq; RB Leypsiq; Vulverhempton','ST',177,11,'Asiya Oyunları qızılı (2018)');
 // Orta Asiya, İran, Ərəb
 P('Eldor Shomurodov','shomurodov|şomurodov','1995-06-29','Özbəkistan','Başakşehir','Bunyodkor; Rostov; Cenoa; Roma; Speziya (icarə); Kalyari (icarə); Başakşehir','ST',190,'','Konfrans Liqası (2022)');

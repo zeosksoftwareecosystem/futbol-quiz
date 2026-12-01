@@ -6,7 +6,7 @@ P('Erling Haaland','haaland|holand','2000-07-21','Norveç','Mançester Siti','Br
 P('Neymar Jr','neymar','1992-02-05','Braziliya','Santos','Santos; Barselona; PSG; Əl-Hilal; Santos','LW',175,'11, 10','Çempionlar Liqası (2015), Olimpiya qızılı (2016), Libertadores (2011)');
 P('Kevin De Bruyne','de bruyne|debruyne','1991-06-28','Belçika','Napoli','Genk; Çelsi; Verder (icarə); Volfsburq; Mançester Siti; Napoli','AM',181,'14, 17, 11','Çempionlar Liqası (2023), Premyer Liqa (6)');
 P('Mohamed Salah','salah|salax','1992-06-15','Misir','Trabzonspor','Əl-Mokawloon; Bazel; Çelsi; Fiorentina (icarə); Roma; Liverpul; Trabzonspor','RW',175,'74, 17, 11','Çempionlar Liqası (2019), Premyer Liqa (2020, 2025)');
-P('Robert Lewandowski','lewandowski|levandovski','1988-08-21','Polşa','Barselona','Znicz; Lex Poznan; Borussiya Dortmund; Bayern; Barselona','ST',185,9,'Çempionlar Liqası (2020), Bundesliqa (10), La Liqa, FIFA ən yaxşı (2020, 2021)');
+P('Robert Lewandowski','lewandowski|levandovski','1988-08-21','Polşa','Çikaqo Fayr','Znicz; Lex Poznan; Borussiya Dortmund; Bayern; Barselona; Çikaqo Fayr','ST',185,9,'Çempionlar Liqası (2020), Bundesliqa (10), La Liqa, FIFA ən yaxşı (2020, 2021)');
 P('Luka Modrić','modric','1985-09-09','Xorvatiya','Milan','Dinamo Zaqreb; Tottenhem; Real Madrid; Milan','CM',172,'14, 19, 10','Qızıl Top (2018), Çempionlar Liqası (6)');
 P('Virgil van Dijk','van dijk|vandijk','1991-07-08','Niderland','Liverpul','Qroningen; Seltik; Sauthempton; Liverpul','CB',193,4,'Çempionlar Liqası (2019), Premyer Liqa (2020, 2025)');
 P('Thibaut Courtois','courtois|kurtua','1992-05-11','Belçika','Real Madrid','Genk; Çelsi; Atletico Madrid (icarə); Çelsi; Real Madrid','GK',200,'13, 1','Çempionlar Liqası (2022, 2024), La Liqa, Premyer Liqa');
