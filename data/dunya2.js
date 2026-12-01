@@ -21,7 +21,7 @@ P('Ollie Watkins','watkins','1995-12-30','İngiltərə','Aston Villa','Ekseter; 
 P('James Maddison','maddison','1996-11-23','İngiltərə','Tottenhem','Koventri; Noriç; Lester; Tottenhem','AM',175,10,'İngiltərə Kuboku (2021), Avropa Liqası (2025)');
 P('Richarlison','richarlison de andrade','1997-05-10','Braziliya','Tottenhem','Amerika Mineyro; Fluminense; Uotford; Everton; Tottenhem','ST',184,9,'Olimpiya qızılı (2020), Kopa Amerika (2019), Avropa Liqası (2025)');
 P('Mason Mount','mount','1999-01-10','İngiltərə','Mançester Yunayted','Çelsi; Vitesse (icarə); Derbi (icarə); Mançester Yunayted','AM',181,'19, 7','Çempionlar Liqası (2021)');
-P('John Stones','stones','1994-05-28','İngiltərə','Mançester Siti','Barnsli; Everton; Mançester Siti','CB',188,'24, 5','Çempionlar Liqası (2023), Premyer Liqa (6)');
+P('John Stones','stones','1994-05-28','İngiltərə','Inter','Barnsli; Everton; Mançester Siti; Inter','CB',188,'24, 5','Çempionlar Liqası (2023), Premyer Liqa (6)');
 P('Jarrod Bowen','bowen','1996-12-20','İngiltərə','Vest Hem','Herford; Hall Siti; Vest Hem','RW',175,20,'Konfrans Liqası (2023)');
 P('Cristian Romero','romero|cuti','1998-04-27','Argentina','Atletico Madrid','Belqrano; Cenoa; Yuventus; Atalanta; Tottenhem; Atletico Madrid','CB',185,17,'Dünya Kuboku (2022), Avropa Liqası (2025)');
 P('Pau Torres','pau','1997-01-16','İspaniya','Aston Villa','Vilyarreal; Malaqa (icarə); Aston Villa','CB',191,14,'Avropa Liqası (2021, 2026)');

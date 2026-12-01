@@ -10,7 +10,7 @@ P('Abdülkadir Ömür','omur|abdulkadir','1999-06-25','Türkiyə','Antalyaspor',
 P('Kerem Aktürkoğlu','akturkoglu|kerem','1998-10-21','Türkiyə','Fənərbaxça','24 Erzincanspor; Qalatasaray; Benfika; Fənərbaxça','LW',173,'7, 17, 9','Türkiyə Super Liqası (2023, 2024)');
 P('Ferdi Kadıoğlu','kadioglu|ferdi','1999-10-07','Türkiyə','Brayton','NEC; Fənərbaxça; Brayton','LB',174,'7, 24','Türkiyə Kuboku (2023)');
 P('Berkan Kutlu','kutlu|berkan','1998-01-25','Türkiyə','Qalatasaray','Sion; Alanyaspor; Qalatasaray','DM',187,18,'Türkiyə Super Liqası (2023, 2024, 2025)');
-P('Uğurcan Çakır','cakir|ugurcan','1996-04-05','Türkiyə','Trabzonspor','Trabzonspor','GK',191,1,'Türkiyə Super Liqası (2022), Türkiyə Kuboku (2020)');
+P('Uğurcan Çakır','cakir|ugurcan','1996-04-05','Türkiyə','Qalatasaray','Trabzonspor; Qalatasaray','GK',191,1,'Türkiyə Super Liqası (2022), Türkiyə Kuboku (2020)');
 P('Mert Günok','gunok','1989-03-01','Türkiyə','Fənərbaxça','Fənərbaxça; Bursaspor; Başakşehir; Beşiktaş; Fənərbaxça','GK',196,34,'Türkiyə Super Liqası (2020), Türkiyə Kuboku');
 P('Altay Bayındır','bayindir|altay','1998-04-14','Türkiyə','Beşiktaş','Ankaragücü; Fənərbaxça; Mançester Yunayted; Beşiktaş','GK',198,1,'İngiltərə Kuboku (2024), Türkiyə Kuboku (2023)');
 P('Rıdvan Yılmaz','ridvan','2001-05-21','Türkiyə','Beşiktaş','Beşiktaş; Reyncers; Beşiktaş','LB',173,'','Türkiyə Super Liqası (2021)');
