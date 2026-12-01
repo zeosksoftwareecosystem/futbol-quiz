@@ -47,3 +47,5 @@ P('Nuri Şahin','sahin|nuri','1988-09-05','Türkiyə','*Antalyaspor','Borussiya 
 P('Gökdeniz Karadeniz','gokdeniz|karadeniz','1980-01-11','Türkiyə','*Rubin Kazan','Trabzonspor; Rubin Kazan','AM',168,61,'Rusiya çempionu (2008, 2009), Türkiyə Kuboku (Trabzonspor)');
 P('Fatih Tekke','tekke|fatih','1977-09-09','Türkiyə','*Beşiktaş','Trabzonspor; Zenit; Rubin Kazan; Beşiktaş','ST',0,'','UEFA Kuboku (2008, Zenit), Türkiyə Super Liqası qol kralı (2005)');
 P('Hami Mandıralı','hami|mandirali','1968-07-20','Türkiyə','*Trabzonspor','Trabzonspor; Şalke 04; Trabzonspor','AM',0,10,'UEFA Kuboku (1997, Şalke), Türkiyə Kuboku (Trabzonspor)');
+P('Yunus Akgün','akgun|yunus','2000-07-07','Türkiyə','Qalatasaray','Qalatasaray; Adana Demirspor (icarə); Lester (icarə); Qalatasaray','RW',0,'','Türkiyə Super Liqası (Qalatasaray), Çempionşip (2024, Lester)');
+P('Abdülkerim Bardakcı','bardakci|abdulkerim','1994-09-07','Türkiyə','Qalatasaray','Konyaspor; Qalatasaray','CB',0,42,'Türkiyə Super Liqası (2023, 2024, 2025), Türkiyə Kuboku (2017, Konyaspor)');
