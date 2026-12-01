@@ -1,8 +1,8 @@
 /* ============ KARYERA YOLU İLƏ ============
    Futbolçunun klubları sıra ilə (emblem + ad) göstərilir, oyunçu futbolçunu tapır.
-   Xal: ipucusuz 10, 1 ipucu (milli komanda) 6, 2 ipucu (+ mövqe, təvəllüd ili) 3. */
+   Xal: ipucusuz 10, ipucu ilə (ölkə, mövqe, təvəllüd) 5. */
 (function(){
-  const POINTS = [10, 6, 3];
+  const POINTS = [10, 5];
   const ROUNDS_N = 10;
   let C = null;
   const $ = id => document.getElementById(id);
@@ -92,12 +92,11 @@
   function renderHints(){
     const p = cur(), box = $('cHints');
     const rows = [];
-    if(C.hint >= 1 || C.over) rows.push(`<div class="kv"><span>Milli komanda:</span><b>${p.nation}</b></div>`);
-    if(C.hint >= 2 || C.over) rows.push(`<div class="kv"><span>Mövqe:</span><b>${p.pos}</b></div><div class="kv"><span>Təvəllüd ili:</span><b>${p.dob.slice(0, 4)}</b></div>`);
+    if(C.hint >= 1 || C.over) rows.push(`<div class="kv"><span>Milli komanda:</span><b>${p.nation}</b></div><div class="kv"><span>Mövqe:</span><b>${p.pos}</b></div><div class="kv"><span>Təvəllüd:</span><b>${birth(p.dob)}</b></div>`);
     box.innerHTML = rows.join('');
     box.style.display = rows.length ? '' : 'none';
     $('cWorth').textContent = C.over ? '—' : POINTS[C.hint];
-    $('cHint').textContent = C.hint < 2 ? `💡 İpucu al (${POINTS[C.hint + 1]} xala düşür)` : '🏳️ Təslim ol';
+    $('cHint').textContent = C.hint < 1 ? '💡 İpucu al: ölkə, mövqe, təvəllüd (5 xala düşür)' : '🏳️ Təslim ol';
   }
 
   window.careerGuess = function(){
@@ -116,7 +115,7 @@
 
   window.careerHint = function(){
     if(!C || C.over) return;
-    if(C.hint < 2){ C.hint++; renderHints(); $('cIn').focus(); return; }
+    if(C.hint < 1){ C.hint++; renderHints(); $('cIn').focus(); return; }
     showCMsg(`🏳️ Cavab: ${cur().name}`, 'info');
     endCareerRound();
   };
