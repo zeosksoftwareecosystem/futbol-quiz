@@ -1,1 +1,7 @@
 G('efsane');
+P('Fernando Muslera','muslera','1986-06-16','Uruqvay','Estudiantes','Montevideo Wanderers; Latsio; Qalatasaray; Estudiantes','GK',190,1,'Kopa Amerika (2011), Türkiyə Super Liqası (Qalatasarayla 8 dəfə), İtaliya Kuboku (2009)');
+P('Alex de Souza','alex|alex de souza','1977-09-14','Braziliya','*Koritiba','Koritiba; Palmeyras; Flamenqo; Parma; Kruzeyro; Fənərbaxça; Koritiba','AM',178,10,'Libertadores (1999), Kopa Amerika (2004), Türkiyə Super Liqası (Fənərbaxça ilə 3 dəfə)');
+P('Pierre van Hooijdonk','van hooijdonk|hooijdonk','1969-11-29','Niderland','*Feyenoord','RBC Roosendaal; NAC Breda; Seltik; Nottingem Forest; Vitesse; Benfika; Feyenoord; Fənərbaxça; NAC Breda; Feyenoord','ST',193,'','UEFA Kuboku (2002), Türkiyə Super Liqası (2004, 2005)');
+P('Jaap Stam','stam','1972-07-17','Niderland','*Ayaks','Zvolle; Kambuur; Villem II; PSV; Mançester Yunayted; Latsio; Milan; Ayaks','CB',191,6,'Çempionlar Liqası (1999), Premyer Liqa (3 dəfə), İtaliya Kuboku (2004)');
+P('Frank de Boer','frank de boer|de boer','1970-05-15','Niderland','*Əl-Şamal','Ayaks; Barselona; Qalatasaray; Reyncers; Əl-Rəyyan; Əl-Şamal','CB',180,'','Çempionlar Liqası (1995), UEFA Kuboku (1992), La Liqa (1999)');
+P('Ronald de Boer','ronald de boer|de boer','1970-05-15','Niderland','*Əl-Şamal','Ayaks; Tvente; Ayaks; Barselona; Reyncers; Əl-Rəyyan; Əl-Şamal','AM',180,'','Çempionlar Liqası (1995), UEFA Kuboku (1992), La Liqa (1999)');
