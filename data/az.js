@@ -13,3 +13,5 @@ P('Nazim Süleymanov','suleymanov','1965-02-17','Azərbaycan','*Jemçujina Soçi
 P('Zaur Tağızadə','tagizade|tağızadə|zaur','1979-02-21','Azərbaycan','*Neftçi','Neftçi','AM',0,'','Azərbaycan milli komandasında 40 oyun');
 P('Mahmud Qurbanov','mahmud qurbanov|gurbanov','1973-05-10','Azərbaycan','*Neftçi','Kəpəz; Neftçi; Şəmkir; Bakı; Neftçi','CM',0,'','Azərbaycan çempionu — rekord 12 dəfə, 6 fərqli klubla');
 P('Vüqar Nadirov','nadirov|vuqar','1987-06-15','Azərbaycan','*Səbail','Qarabağ; Xəzər Lənkəran; Qəbələ; İnter Bakı; Səbail','RW',0,'','Azərbaycan çempionu (Qarabağ)');
+P('Elvin Cəfərquliyev','cefarquliyev|cafarguliyev|elvin','2000-10-26','Azərbaycan','Qarabağ','Qarabağ','LB',0,'','Azərbaycan çempionu (Qarabağ), Çempionlar Liqası liqa mərhələsi (2025/26)');
+P('Samir Ələkbərov','elekberov|alakbarov|samir','1968-10-08','Azərbaycan','*Neftçi','Neftçi; Makkabi Petah-Tikva; Neftçi','ST',0,'','Azərbaycan ilin futbolçusu (1991, 1992, 1993), milli komandada 16 oyun');
