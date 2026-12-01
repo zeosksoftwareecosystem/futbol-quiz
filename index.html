@@ -165,6 +165,19 @@
   .chip-all{font:inherit;font-size:14px;font-weight:600;padding:8px 12px}
   .chip-all.on::before{content:none}
   .cats-info{font-size:12.5px;color:var(--muted);margin-top:8px}
+
+  /* ============ ANA SƏHİFƏ KARTLARI ============ */
+  .home-cards{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:8px}
+  .home-card{display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px;padding:26px 14px;border-radius:18px;
+    background:linear-gradient(160deg,var(--panel2),var(--panel));border:1px solid var(--line);color:var(--text);font-weight:500;
+    box-shadow:0 10px 26px rgba(0,0,0,.35);transition:transform .15s, border-color .15s}
+  .home-card:hover{border-color:var(--accent);filter:none;transform:translateY(-2px)}
+  .home-card:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+  .hc-icon{font-size:42px;line-height:1}
+  .hc-title{font-family:'Big Shoulders Display',system-ui,sans-serif;font-weight:900;font-size:24px;letter-spacing:.5px;color:var(--gold)}
+  .hc-text{font-size:13.5px;line-height:1.45;color:var(--muted)}
+  .back-top{padding:8px 14px;font-size:13px;margin-bottom:12px}
+  @media(max-width:420px){.home-cards{gap:10px}.home-card{padding:20px 10px}.hc-icon{font-size:34px}.hc-title{font-size:20px}.hc-text{font-size:12.5px}}
 </style>
 <script>
 /* ============ MƏLUMAT FORMATI ============
@@ -234,7 +247,24 @@ function P(name, aliases, dob, nation, club, career, pos, height, nums, awards){
   <section id="startScreen" class="screen active">
     <div class="logo">⚽</div>
     <h1>FUTBOL QUIZ</h1>
-    <p class="sub">Futbolçunu ipucularla və ya karyera yolu ilə tap. Nə qədər tez tapsan, o qədər çox xal alarsan.</p>
+    <p class="sub">Futbolçunu tap. Nə qədər tez tapsan, o qədər çox xal alarsan.</p>
+    <div class="home-cards">
+      <button class="home-card" onclick="openSetup('hint')">
+        <span class="hc-icon">🧩</span>
+        <span class="hc-title">İpucuları ilə</span>
+        <span class="hc-text">Milli komanda, klub, mövqe kimi ipuclarına bax və futbolçunu tap.</span>
+      </button>
+      <button class="home-card" onclick="openSetup('career')">
+        <span class="hc-icon">🛤️</span>
+        <span class="hc-title">Karyera yolu ilə</span>
+        <span class="hc-text">Klubların emblemlərinə bax və kimin karyerası olduğunu tap.</span>
+      </button>
+    </div>
+  </section>
+
+  <!-- İPUCULARI İLƏ: SEÇİM -->
+  <section id="hintSetup" class="screen">
+    <button class="btn-ghost back-top" onclick="backToStart()">⟵ Geri</button>
     <div class="card">
       <h2 class="sec">🧩 İpucuları ilə</h2>
       <div class="cats" data-mode="hint"></div>
@@ -251,7 +281,12 @@ function P(name, aliases, dob, nation, club, career, pos, height, nums, awards){
       <button class="btn-ghost" style="width:100%;margin-top:12px" onclick="onlineMenu()">🌐 Onlayn — 2 ayrı telefon</button>
       <p class="sub" style="margin:8px 0 0;font-size:13px" id="poolInfo"></p>
     </div>
-    <div class="card" style="margin-top:16px">
+  </section>
+
+  <!-- KARYERA YOLU İLƏ: SEÇİM -->
+  <section id="careerSetup" class="screen">
+    <button class="btn-ghost back-top" onclick="backToStart()">⟵ Geri</button>
+    <div class="card">
       <h2 class="sec">🛤️ Karyera yolu ilə</h2>
       <p class="sub" style="margin:0 0 14px;text-align:left">Futbolçunun klubları emblemləri ilə sıra ilə göstərilir — başladığı klubdan son klubuna qədər. Kim olduğunu tap.</p>
       <div class="cats" data-mode="career"></div>
@@ -260,7 +295,7 @@ function P(name, aliases, dob, nation, club, career, pos, height, nums, awards){
         <div class="rule"><b>6</b><span>+ milli komanda</span></div>
         <div class="rule"><b>3</b><span>+ mövqe, il</span></div>
       </div>
-      <button class="btn-main" style="width:100%;margin-top:16px" onclick="startCareer()">▶ Karyera yolu ilə oyna</button>
+      <button class="btn-main" style="width:100%;margin-top:16px" onclick="startCareer()">▶ Oyna</button>
     </div>
   </section>
 
@@ -694,5 +729,9 @@ updatePoolInfo();
 <script src="career.js"></script>
 <script src="categories.js"></script>
 <script src="nav.js"></script>
+<script src="persist.js"></script>
+<script>
+  function openSetup(m){ showScreen(m === 'career' ? 'careerSetup' : 'hintSetup'); }
+</script>
 </body>
 </html>

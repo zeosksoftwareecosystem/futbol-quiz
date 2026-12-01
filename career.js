@@ -49,8 +49,27 @@
 
   function cur(){ return C.players[C.round - 1]; }
 
-  function showCareerPlayer(){
-    C.hint = 0; C.over = false; C.pts = 0;
+  // Səhifə yenidən yüklənəndə oyunu bərpa etmək üçün
+  window.careerSnapshot = () => C ? { ...C, players: C.players.map(p => p.name), msg: [$('cMsg').textContent, $('cMsg').className] } : null;
+  window.careerRestore = function(s){
+    const players = s.players.map(n => PLAYERS.find(p => p.name === n)).filter(Boolean);
+    if(players.length !== s.players.length) return false;
+    C = { ...s, players };
+    state = { mode: 'career', players, scores: [0, 0], history: [] };
+    showScreen('careerScreen');
+    showCareerPlayer(true);
+    if(s.msg){ $('cMsg').textContent = s.msg[0]; $('cMsg').className = s.msg[1]; }
+    if(C.over){
+      $('cIn').disabled = true; $('cCheck').disabled = true;
+      $('cHint').style.display = 'none';
+      const n = $('cNext'); n.style.display = '';
+      n.textContent = C.round >= C.players.length ? '🏁 Nəticəyə bax' : 'Növbəti futbolçu ▶';
+    }
+    return true;
+  };
+
+  function showCareerPlayer(keep){
+    if(!keep){ C.hint = 0; C.over = false; C.pts = 0; }
     $('cRound').textContent = C.round; $('cTotal').textContent = C.players.length;
     $('cScore').textContent = C.score;
     const p = cur();

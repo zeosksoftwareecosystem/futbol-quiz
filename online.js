@@ -1,30 +1,47 @@
 /* Onlayn 2 nəfərlik rejim (PeerJS, hesab/server lazım deyil).
    Hər oyunçu eyni futbolçu üzərində öz tempi ilə oynayır: ipucunu özü açır, tapanda xalını alır,
    cavab yalnız bitirən oyunçuya göstərilir. Növbəti futbolçuya ikisi də "hazır" olanda keçilir.
-   Host bütün vəziyyəti saxlayır və hər oyunçuya öz görünüşünü göndərir. */
+   Host bütün vəziyyəti saxlayır və hər oyunçuya öz görünüşünü göndərir.
+   Bağlantı kəsiləndə (proqramdan çıxma, səhifə yenilənməsi) oyun bitmir: avtomatik yenidən qoşulur. */
 (function(){
   let peer = null, conn = null, role = null, active = false;
   let G = null;          // yalnız hostda: oyunun tam vəziyyəti
   let lastRound = 0;
+  let code = null, retryTimer = null, lostAt = 0;
   const POINTS = [10, 6, 3];
+  const SKEY = 'fq_online';
+  const RECONNECT_MS = 3 * 60 * 1000;
   const $ = id => document.getElementById(id);
   const setStatus = t => { $('onlineStatus').textContent = t; };
 
+  /* ---------- Sessiyanı yadda saxla (səhifə yenilənsə qayıtmaq üçün) ---------- */
+  function saveSess(){ try{ if(active && code) localStorage.setItem(SKEY, JSON.stringify({ role, code, G: role === 'host' ? G : null, t: Date.now() })); }catch(e){} }
+  function clearSess(){ try{ localStorage.removeItem(SKEY); }catch(e){} }
+
+  function setNet(t){
+    let n = $('netInfo');
+    if(!n){ n = document.createElement('div'); n.id = 'netInfo'; n.className = 'msg'; n.style.cssText = 'color:var(--gold);font-weight:600;margin:0 0 10px'; const top = document.querySelector('#gameScreen .top'); if(top) top.after(n); }
+    n.textContent = t || ''; n.style.display = t ? '' : 'none';
+  }
+
   /* ---------- Lobi ---------- */
   window.onlineMenu = function(){
-    cleanup();
+    cleanup(true);
     $('onlineCode').value = '';
     $('onlineCodeShow').textContent = '';
     setStatus(typeof Peer === 'undefined' ? 'PeerJS yüklənmədi. İnternet bağlantısını yoxla.' : '');
     showScreen('onlineScreen');
   };
 
-  function cleanup(){
-    active = false; role = null; G = null; lastRound = 0;
+  function cleanup(forget){
+    active = false; role = null; G = null; lastRound = 0; code = null;
+    clearTimeout(retryTimer); retryTimer = null; lostAt = 0;
     try{ if(conn) conn.close(); }catch(e){}
     try{ if(peer) peer.destroy(); }catch(e){}
     conn = null; peer = null;
+    if(forget) clearSess();
     const o = $('oppInfo'); if(o) o.remove();
+    setNet('');
     // yerli rejimlər üçün düymə və etiketləri bərpa et
     const s2l = document.querySelector('#s2 span'); if(s2l) s2l.textContent = 'Oyunçu 2';
     const bn = $('btnNext'), bc = $('btnContinue');
@@ -33,52 +50,110 @@
   }
 
   window.onlineHost = function(){
-    cleanup();
+    cleanup(true);
     if(typeof Peer === 'undefined') return setStatus('PeerJS yüklənmədi.');
     role = 'host';
-    const code = String(Math.floor(1000 + Math.random()*9000));
+    code = String(Math.floor(1000 + Math.random()*9000));
     setStatus('Otaq yaradılır...');
-    peer = new Peer('fqz-' + code);
-    peer.on('open', () => {
-      $('onlineCodeShow').textContent = code;
-      setStatus('Kodu digər telefonda yazın. Gözləyirəm...');
-    });
-    peer.on('error', e => {
-      if(e.type === 'unavailable-id') return onlineHost();
-      setStatus('Xəta: ' + e.type);
-    });
-    peer.on('connection', c => {
-      if(conn){ c.close(); return; }
-      conn = c; wire(c);
-      c.on('open', () => hostNewGame());
-    });
+    startHostPeer();
   };
 
-  window.onlineJoin = function(){
-    const code = $('onlineCode').value.trim();
-    if(!/^\d{4}$/.test(code)) return setStatus('4 rəqəmli kodu yaz.');
-    cleanup();
-    if(typeof Peer === 'undefined') return setStatus('PeerJS yüklənmədi.');
-    role = 'guest';
-    setStatus('Qoşulur...');
-    peer = new Peer();
-    peer.on('error', e => setStatus(e.type === 'peer-unavailable' ? 'Belə otaq tapılmadı.' : 'Xəta: ' + e.type));
+  function startHostPeer(){
+    try{ if(peer) peer.destroy(); }catch(e){}
+    peer = new Peer('fqz-' + code);
     peer.on('open', () => {
-      conn = peer.connect('fqz-' + code, { reliable: true });
-      wire(conn);
-      conn.on('open', () => setStatus('Qoşuldu. Oyun başlayır...'));
+      if(!G){ $('onlineCodeShow').textContent = code; setStatus('Kodu digər telefonda yazın. Gözləyirəm...'); }
+      else setNet('⚠️ Rəqibin yenidən qoşulması gözlənilir…');
     });
+    peer.on('error', e => {
+      if(e.type === 'unavailable-id'){
+        if(G){ retryTimer = setTimeout(startHostPeer, 3000); return; }   // köhnə qoşulma hələ bağlanmayıb
+        code = String(Math.floor(1000 + Math.random()*9000)); return startHostPeer();
+      }
+      if(!G) setStatus('Xəta: ' + e.type);
+    });
+    peer.on('disconnected', () => { try{ peer.reconnect(); }catch(e){} });
+    peer.on('connection', c => {
+      if(conn && conn.open){ c.close(); return; }
+      conn = c; wire(c);
+      c.on('open', () => {
+        lostAt = 0; setNet('');
+        if(G){ send({ t: 'start', order: G.order }); pushViews(); }   // qayıdan rəqibə oyunu yenidən göndər
+        else hostNewGame();
+      });
+    });
+  }
+
+  window.onlineJoin = function(){
+    const c = $('onlineCode').value.trim();
+    if(!/^\d{4}$/.test(c)) return setStatus('4 rəqəmli kodu yaz.');
+    cleanup(true);
+    if(typeof Peer === 'undefined') return setStatus('PeerJS yüklənmədi.');
+    role = 'guest'; code = c;
+    setStatus('Qoşulur...');
+    startGuestPeer();
   };
+
+  function startGuestPeer(){
+    try{ if(peer) peer.destroy(); }catch(e){}
+    peer = new Peer();
+    peer.on('error', e => {
+      if(active || lostAt){ scheduleGuestRetry(); return; }
+      setStatus(e.type === 'peer-unavailable' ? 'Belə otaq tapılmadı.' : 'Xəta: ' + e.type);
+    });
+    peer.on('disconnected', () => { try{ peer.reconnect(); }catch(e){} });
+    peer.on('open', connectGuest);
+  }
+
+  function connectGuest(){
+    if(!peer || peer.destroyed) return startGuestPeer();
+    conn = peer.connect('fqz-' + code, { reliable: true });
+    wire(conn);
+    conn.on('open', () => { lostAt = 0; setNet(''); setStatus('Qoşuldu. Oyun başlayır...'); send({ t: 'hello' }); });
+  }
+
+  function scheduleGuestRetry(){
+    if(!lostAt) lostAt = Date.now();
+    if(Date.now() - lostAt > RECONNECT_MS) return giveUp();
+    clearTimeout(retryTimer);
+    retryTimer = setTimeout(() => { if(peer && peer.open) connectGuest(); else startGuestPeer(); }, 3000);
+  }
+
+  function giveUp(){
+    const wasActive = active;
+    cleanup(true);
+    if(wasActive){ alert('Rəqiblə bağlantı bərpa olunmadı. Oyun bitdi.'); showScreen('startScreen'); }
+  }
 
   function wire(c){
     c.on('data', onMessage);
     c.on('close', () => {
-      const was = active;
-      cleanup();
-      if(was){ alert('Rəqib oyundan ayrıldı.'); showScreen('startScreen'); }
-      else setStatus('Bağlantı kəsildi.');
+      if(c !== conn) return;
+      conn = null;
+      if(!active && !lostAt){ setStatus('Bağlantı kəsildi.'); return; }
+      if(!lostAt) lostAt = Date.now();
+      setNet(role === 'host' ? '⚠️ Bağlantı kəsildi — rəqib qayıdana qədər gözlənilir…' : '⚠️ Bağlantı kəsildi — yenidən qoşulur…');
+      if(role === 'guest') scheduleGuestRetry();
+      else hostWatch();
     });
   }
+  function hostWatch(){
+    clearTimeout(retryTimer);
+    retryTimer = setTimeout(() => {
+      if(conn && conn.open) return;
+      if(Date.now() - lostAt > RECONNECT_MS) return giveUp();
+      if(!peer || peer.destroyed) startHostPeer(); else if(peer.disconnected) try{ peer.reconnect(); }catch(e){}
+      hostWatch();
+    }, 5000);
+  }
+
+  // Telefon proqrama qayıdanda bağlantını yoxla
+  document.addEventListener('visibilitychange', () => {
+    if(document.visibilityState !== 'visible' || !active) return;
+    if(peer && peer.disconnected) try{ peer.reconnect(); }catch(e){}
+    if(role === 'guest' && (!conn || !conn.open)){ if(!lostAt) lostAt = Date.now(); setNet('⚠️ Yenidən qoşulur…'); scheduleGuestRetry(); }
+  });
+
   const send = m => { try{ if(conn && conn.open) conn.send(m); }catch(e){} };
 
   /* ---------- Hər iki tərəf: ekran ---------- */
@@ -97,6 +172,7 @@
     buildGuessArea();
     const o = $('oppInfo'); if(o) o.textContent = '';
     showScreen('gameScreen');
+    saveSess();
   }
 
   function render(v){
@@ -141,6 +217,7 @@
   }
 
   function showEnd(m){
+    clearSess();
     state.scores = m.scores; state.history = m.history; state.mode = 'multi';
     const o = $('oppInfo'); if(o) o.textContent = '';
     _endGame();
@@ -172,6 +249,7 @@
     if(!G) return;
     send({ t: 'view', v: view(1) });
     render(view(0));
+    saveSess();
   }
 
   function act(i, a, text){
@@ -209,6 +287,8 @@
 
   function onMessage(m){
     if(!m || !m.t) return;
+    if(m.t === 'bye'){ const was = active; cleanup(true); if(was){ alert('Rəqib oyundan çıxdı.'); showScreen('startScreen'); } return; }
+    if(m.t === 'hello') return;
     if(role === 'guest'){
       if(m.t === 'start') setupGameUI(m.order);
       else if(m.t === 'view' && active) render(m.v);
@@ -231,10 +311,25 @@
   };
   window.nextClue = function(){ if(!active) return _next(); doAct('next'); };
   window.nextPlayer = function(){ if(!active) return _cont(); doAct('ready'); };
-  window.backToStart = function(){ cleanup(); _back(); };
+  window.backToStart = function(){ if(active) send({ t: 'bye' }); cleanup(true); _back(); };
   window.playAgain = function(){
     if(active && role === 'guest') return send({ t: 'again' });
     if(active && role === 'host') return hostNewGame();
     _again();
   };
+
+  /* ---------- Səhifə yenilənibsə onlayn oyuna qayıt ---------- */
+  (function resume(){
+    let x = null; try{ x = JSON.parse(localStorage.getItem(SKEY) || 'null'); }catch(e){}
+    if(!x || Date.now() - x.t > 30 * 60 * 1000 || typeof Peer === 'undefined') return;
+    role = x.role; code = x.code; lostAt = Date.now();
+    if(role === 'host' && x.G){
+      G = x.G; setupGameUI(G.order); render(view(0));
+      setNet('⚠️ Rəqibin yenidən qoşulması gözlənilir…');
+      startHostPeer(); hostWatch();
+    } else if(role === 'guest'){
+      active = true; showScreen('onlineScreen'); setStatus('Oyuna yenidən qoşulur…'); startGuestPeer();
+    } else { clearSess(); return; }
+    window.__onlineResumed = true;
+  })();
 })();
