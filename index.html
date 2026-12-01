@@ -214,6 +214,21 @@
   .brand img{width:168px;height:168px;border-radius:24px;box-shadow:0 12px 30px rgba(0,0,0,.5)}
   .brand h1{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
   #startScreen .sub{text-align:center;margin:6px 0 22px}
+
+  /* ============ LOQO MENYU ============ */
+  .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  .home-logo{position:relative;width:min(100%,560px);margin:0 auto}
+  .home-logo img{display:block;width:100%;height:auto;border-radius:22px;box-shadow:0 18px 44px rgba(0,0,0,.55)}
+  .hot{position:absolute;padding:0;border-radius:18px;background:transparent;border:2px solid transparent;cursor:pointer;
+    transition:background .15s, box-shadow .15s, transform .1s}
+  .hot-hint{left:4.6%;top:73%;width:43.6%;height:20%;--glow:90,176,255;animation:hotPulse 2.4s ease-in-out infinite}
+  .hot-career{left:52%;top:72%;width:44.3%;height:21.8%;--glow:178,102,255;animation:hotPulse 2.4s 1.2s ease-in-out infinite}
+  .hot:hover{background:rgba(255,255,255,.08);border-color:rgba(var(--glow),.9);filter:none}
+  .hot:active{transform:scale(.97)}
+  .hot:focus-visible{outline:3px solid #fff;outline-offset:2px}
+  @keyframes hotPulse{0%,100%{box-shadow:0 0 0 0 rgba(var(--glow),0)}50%{box-shadow:0 0 18px 4px rgba(var(--glow),.75)}}
+  .home-sub{text-align:center!important;margin:14px 0 0!important}
+  @media (prefers-reduced-motion: reduce){.hot{animation:none;border-color:rgba(var(--glow),.6)}}
 </style>
 <script>
 /* ============ MƏLUMAT FORMATI ============
@@ -274,23 +289,13 @@ function P(name, aliases, dob, nation, club, career, pos, height, nums, awards){
 
   <!-- START -->
   <section id="startScreen" class="screen active">
-    <div class="brand">
-      <img src="img/logo-512.webp" alt="Futbol Quiz" width="168" height="168">
-      <h1>FUTBOL QUIZ</h1>
+    <h1 class="sr">FUTBOL QUIZ</h1>
+    <div class="home-logo">
+      <img src="img/logo-original.webp" alt="Futbol Quiz — İpucu və Karyera yolu" width="1024" height="1024">
+      <button class="hot hot-hint" onclick="openSetup('hint')" aria-label="İpucuları ilə oyna"></button>
+      <button class="hot hot-career" onclick="openSetup('career')" aria-label="Karyera yolu ilə oyna"></button>
     </div>
-    <p class="sub">Futbolçunu tap. Nə qədər tez tapsan, o qədər çox xal alarsan.</p>
-    <div class="home-cards">
-      <button class="home-card" onclick="openSetup('hint')">
-        <span class="hc-icon">🧩</span>
-        <span class="hc-title">İpucuları ilə</span>
-        <span class="hc-text">Milli komanda, klub, mövqe kimi ipuclarına bax və futbolçunu tap.</span>
-      </button>
-      <button class="home-card" onclick="openSetup('career')">
-        <span class="hc-icon">🛤️</span>
-        <span class="hc-title">Karyera yolu ilə</span>
-        <span class="hc-text">Klubların emblemlərinə bax və kimin karyerası olduğunu tap.</span>
-      </button>
-    </div>
+    <p class="sub home-sub">Oynamaq üçün <b>İpucu</b> və ya <b>Karyera yolu</b> panelinə toxun.</p>
   </section>
 
   <!-- İPUCULARI İLƏ: SEÇİM -->
