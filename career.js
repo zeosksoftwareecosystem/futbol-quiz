@@ -50,7 +50,7 @@
   function cur(){ return C.players[C.round - 1]; }
 
   // Səhifə yenidən yüklənəndə oyunu bərpa etmək üçün
-  window.careerSnapshot = () => C ? { ...C, players: C.players.map(p => p.name), msg: [$('cMsg').textContent, $('cMsg').className] } : null;
+  window.careerSnapshot = () => (C && !(state && state.online)) ? { ...C, players: C.players.map(p => p.name), msg: [$('cMsg').textContent, $('cMsg').className] } : null;
   window.careerRestore = function(s){
     const players = s.players.map(n => PLAYERS.find(p => p.name === n)).filter(Boolean);
     if(players.length !== s.players.length) return false;
@@ -72,7 +72,16 @@
     if(!keep){ C.hint = 0; C.over = false; C.pts = 0; }
     $('cRound').textContent = C.round; $('cTotal').textContent = C.players.length;
     $('cScore').textContent = C.score;
-    const p = cur();
+    renderPath(cur());
+    const inp = $('cIn'); inp.value = ''; inp.disabled = false; $('cCheck').disabled = false;
+    $('cMsg').textContent = ''; $('cMsg').className = 'msg';
+    renderHints();
+    $('cHint').style.display = ''; $('cNext').style.display = 'none';
+    inp.focus();
+  }
+
+  // Karyera yolunu çək (onlayn rejim də istifadə edir)
+  function renderPath(p){
     const path = $('cPath'); path.innerHTML = '';
     p.clubs.forEach((raw, i) => {
       const s = parseStep(raw);
@@ -82,12 +91,8 @@
       d.innerHTML = `<div class="c-badge">${badgeHTML(s.name)}</div><span>${s.name}</span>${s.loan ? '<small>icarə</small>' : ''}`;
       path.appendChild(d);
     });
-    const inp = $('cIn'); inp.value = ''; inp.disabled = false; $('cCheck').disabled = false;
-    $('cMsg').textContent = ''; $('cMsg').className = 'msg';
-    renderHints();
-    $('cHint').style.display = ''; $('cNext').style.display = 'none';
-    inp.focus();
   }
+  window.careerRenderPath = renderPath;
 
   function renderHints(){
     const p = cur(), box = $('cHints');
@@ -100,6 +105,7 @@
   }
 
   window.careerGuess = function(){
+    if(window.onlineCareerAct && onlineCareerAct('guess', $('cIn').value)) return;
     if(!C || C.over) return;
     const inp = $('cIn'); if(!inp.value.trim()) return;
     if(isCorrect(inp.value, cur())){
@@ -114,6 +120,7 @@
   };
 
   window.careerHint = function(){
+    if(window.onlineCareerAct && onlineCareerAct('next')) return;
     if(!C || C.over) return;
     if(C.hint < 1){ C.hint++; renderHints(); $('cIn').focus(); return; }
     showCMsg(`🏳️ Cavab: ${cur().name}`, 'info');
@@ -132,6 +139,7 @@
   }
 
   window.careerNext = function(){
+    if(window.onlineCareerAct && onlineCareerAct('ready')) return;
     if(C.round >= C.players.length) return careerEnd();
     C.round++; showCareerPlayer();
   };

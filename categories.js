@@ -47,7 +47,7 @@
   window.startGame = guard('hint', window.startGame);
   window.startCareer = guard('career', window.startCareer);
   const _om = window.onlineMenu;
-  if(_om) window.onlineMenu = guard('hint', _om);
+  if(_om) window.onlineMenu = function(m){ return guard(m === 'career' ? 'career' : 'hint', _om).call(this, m); };
 
   render('hint'); render('career');
 })();
