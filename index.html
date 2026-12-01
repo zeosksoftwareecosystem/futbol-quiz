@@ -73,8 +73,9 @@
 
   .guess{display:grid;gap:10px}
   .guess-row{display:flex;gap:8px;position:relative}
+  .guess-row button{flex:none}
   .guess-row label{position:absolute;top:-18px;left:4px;font-size:12px;color:var(--muted)}
-  input{flex:1;font:inherit;padding:14px;border-radius:12px;border:1px solid var(--line);background:#0e2719;color:var(--text);outline:none}
+  input{flex:1;min-width:0;font:inherit;padding:14px;border-radius:12px;border:1px solid var(--line);background:#0e2719;color:var(--text);outline:none}
   input:focus{border-color:var(--accent)}
   input:disabled{opacity:.5}
   .multi .guess-row{margin-top:14px}
