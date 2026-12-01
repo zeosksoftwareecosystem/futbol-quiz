@@ -1,7 +1,12 @@
 /* Onlayn 2 nəfərlik rejim (PeerJS, hesab/server lazım deyil).
-   Host oyunu idarə edir, qonaq cavabını göndərir; host vəziyyəti hər dəyişiklikdən sonra qonağa yayır. */
+   Hər oyunçu eyni futbolçu üzərində öz tempi ilə oynayır: ipucunu özü açır, tapanda xalını alır,
+   cavab yalnız bitirən oyunçuya göstərilir. Növbəti futbolçuya ikisi də "hazır" olanda keçilir.
+   Host bütün vəziyyəti saxlayır və hər oyunçuya öz görünüşünü göndərir. */
 (function(){
   let peer = null, conn = null, role = null, active = false;
+  let G = null;          // yalnız hostda: oyunun tam vəziyyəti
+  let lastRound = 0;
+  const POINTS = [10, 6, 3];
   const $ = id => document.getElementById(id);
   const setStatus = t => { $('onlineStatus').textContent = t; };
 
@@ -10,16 +15,21 @@
     cleanup();
     $('onlineCode').value = '';
     $('onlineCodeShow').textContent = '';
-    setStatus('');
-    if(typeof Peer === 'undefined'){ setStatus('PeerJS yüklənmədi. İnternet bağlantısını yoxla.'); }
+    setStatus(typeof Peer === 'undefined' ? 'PeerJS yüklənmədi. İnternet bağlantısını yoxla.' : '');
     showScreen('onlineScreen');
   };
 
   function cleanup(){
-    active = false; role = null;
+    active = false; role = null; G = null; lastRound = 0;
     try{ if(conn) conn.close(); }catch(e){}
     try{ if(peer) peer.destroy(); }catch(e){}
     conn = null; peer = null;
+    const o = $('oppInfo'); if(o) o.remove();
+    // yerli rejimlər üçün düymə və etiketləri bərpa et
+    const s2l = document.querySelector('#s2 span'); if(s2l) s2l.textContent = 'Oyunçu 2';
+    const bn = $('btnNext'), bc = $('btnContinue');
+    if(bn){ bn.textContent = '➡️ Növbəti ipucu'; bn.disabled = false; }
+    if(bc) bc.disabled = false;
   }
 
   window.onlineHost = function(){
@@ -40,7 +50,7 @@
     peer.on('connection', c => {
       if(conn){ c.close(); return; }
       conn = c; wire(c);
-      c.on('open', () => startOnlineGame());
+      c.on('open', () => hostNewGame());
     });
   };
 
@@ -56,14 +66,13 @@
     peer.on('open', () => {
       conn = peer.connect('fqz-' + code, { reliable: true });
       wire(conn);
-      conn.on('open', () => setStatus('Qoşuldu. Hostun oyunu başlatmasını gözləyin...'));
+      conn.on('open', () => setStatus('Qoşuldu. Oyun başlayır...'));
     });
   };
 
   function wire(c){
     c.on('data', onMessage);
     c.on('close', () => {
-      if(!active && !role) return;
       const was = active;
       cleanup();
       if(was){ alert('Rəqib oyundan ayrıldı.'); showScreen('startScreen'); }
@@ -72,122 +81,160 @@
   }
   const send = m => { try{ if(conn && conn.open) conn.send(m); }catch(e){} };
 
-  /* ---------- Qonaq tərəfi ---------- */
-  function guestStart(order){
-    active = true;
+  /* ---------- Hər iki tərəf: ekran ---------- */
+  function setupGameUI(order){
+    active = true; lastRound = 0;
     state = {
-      mode: 'multi', online: true,
+      mode: 'single', online: true,
       players: order.map(n => PLAYERS.find(p => p.name === n)).filter(Boolean),
       currentRound: 1, currentPlayer: null, scores: [0,0], clueIdx: 0, roundOver: false,
       multiAnswered: [false,false], lockedThisClue: [false,false], roundPoints: [0,0], history: []
     };
     $('roundTotal').textContent = state.players.length;
     $('s2').style.display = '';
-    $('s1label').textContent = 'Oyunçu 1';
+    $('s1label').textContent = role === 'host' ? 'Sən' : 'Rəqib';
+    const s2l = document.querySelector('#s2 span'); if(s2l) s2l.textContent = role === 'host' ? 'Rəqib' : 'Sən';
     buildGuessArea();
-    localLayout();
+    const o = $('oppInfo'); if(o) o.textContent = '';
     showScreen('gameScreen');
   }
 
-  function localLayout(){
-    const rows = document.querySelectorAll('#guessArea .guess-row');
-    if(rows.length === 2){
-      rows[role === 'host' ? 1 : 0].style.display = 'none';
-      const mine = rows[role === 'host' ? 0 : 1];
-      const lab = mine.querySelector('label'); if(lab) lab.textContent = 'Sən (Oyunçu ' + (role === 'host' ? 1 : 2) + ')';
+  function render(v){
+    state.currentRound = v.round;
+    state.currentPlayer = state.players[v.round - 1];
+    state.scores = v.scores;
+    $('roundNum').textContent = v.round;
+    updateScores();
+
+    const box = $('clues'); box.innerHTML = '';
+    ROUNDS.forEach((r, idx) => {
+      const open = idx <= v.clue;
+      const div = document.createElement('div');
+      div.className = 'clue' + (open ? '' : ' locked');
+      const rows = open
+        ? clueData(state.currentPlayer, r.clue).map(([k,val]) => `<div class="kv"><span>${k}:</span><b>${val}</b></div>`).join('')
+        : `<div class="kv"><span>Gizli</span><b>••••••••</b></div>`;
+      div.innerHTML = `<div class="n">${r.clue}</div><div class="row">${rows}</div><div class="pts">${r.points} xal</div>`;
+      box.appendChild(div);
+    });
+    $('worth').textContent = v.done ? '—' : POINTS[v.clue];
+    $('dots').innerHTML = ROUNDS.map((_, i) => `<div class="dot ${i <= v.clue ? 'on' : ''}"></div>`).join('');
+
+    const inp = $('in1'), b = $('b1');
+    if(v.round !== lastRound){ inp.value = ''; lastRound = v.round; }
+    inp.disabled = b.disabled = v.done;
+    if(v.done) inp.value = v.found ? '✔ ' + v.name : '🏳️ ' + v.name;
+
+    const bn = $('btnNext'), bc = $('btnContinue');
+    bn.style.display = (v.clue < 2 || !v.done) ? '' : 'none';
+    bn.textContent = v.clue < 2 ? (v.done ? '👁️ Növbəti ipucuna bax' : '➡️ Növbəti ipucu') : '🏳️ Təslim ol';
+    bn.disabled = false;
+    bc.style.display = v.done ? '' : 'none';
+    bc.textContent = v.ready ? '⏳ Rəqib gözlənilir…' : (v.round >= v.total ? '🏁 Nəticəyə bax' : 'Növbəti futbolçu ▶');
+    bc.disabled = v.ready;
+
+    showMsg(v.msg, v.msgType);
+    let o = $('oppInfo');
+    if(!o){ o = document.createElement('div'); o.id = 'oppInfo'; o.className = 'msg'; o.style.cssText = 'margin-top:4px;font-weight:500;color:var(--muted)'; $('msg').after(o); }
+    o.textContent = v.other;
+    if(!v.done && document.activeElement !== inp) inp.focus();
+  }
+
+  function showEnd(m){
+    state.scores = m.scores; state.history = m.history; state.mode = 'multi';
+    const o = $('oppInfo'); if(o) o.textContent = '';
+    _endGame();
+    $('resSub').textContent = role === 'host' ? 'Sən: Oyunçu 1' : 'Sən: Oyunçu 2';
+  }
+
+  /* ---------- Host: oyun məntiqi ---------- */
+  const fresh = () => ({ clue: 0, found: false, gaveUp: false, pts: 0, ready: false, msg: '', msgType: '' });
+
+  function hostNewGame(){
+    const order = pickOrder().map(p => p.name);
+    G = { order, round: 1, scores: [0,0], history: [], p: [fresh(), fresh()] };
+    send({ t: 'start', order });
+    setupGameUI(order);
+    pushViews();
+  }
+
+  function view(i){
+    const P = G.p[i], O = G.p[1-i];
+    const done = P.found || P.gaveUp, odone = O.found || O.gaveUp;
+    let other = O.found ? `Rəqib tapdı (+${O.pts})` : O.gaveUp ? 'Rəqib təslim oldu' : `Rəqib ${O.clue + 1}-ci ipucundadır`;
+    if(O.ready) other = 'Rəqib növbəti futbolçuya hazırdır';
+    if(P.ready && !O.ready) other = '⏳ Rəqibi gözləyirsən — ' + (odone ? 'o hələ "Növbəti futbolçu" basmayıb' : `o ${O.clue + 1}-ci ipucundadır`);
+    return { round: G.round, total: G.order.length, name: done ? G.order[G.round - 1] : null, clue: P.clue,
+             done, found: P.found, ready: P.ready, scores: G.scores, msg: P.msg, msgType: P.msgType, other };
+  }
+
+  function pushViews(){
+    if(!G) return;
+    send({ t: 'view', v: view(1) });
+    render(view(0));
+  }
+
+  function act(i, a, text){
+    if(!G) return;
+    const P = G.p[i], done = P.found || P.gaveUp, answer = G.order[G.round - 1];
+    if(a === 'guess'){
+      if(done || typeof text !== 'string') return;
+      const obj = PLAYERS.find(p => p.name === answer);
+      if(isCorrect(text.slice(0, 60), obj)){
+        P.found = true; P.pts = POINTS[P.clue]; G.scores[i] += P.pts;
+        P.msg = `✅ Düzdür! ${answer} — +${P.pts} xal`; P.msgType = 'correct';
+      } else { P.msg = '❌ Səhvdir. Yenidən yoxla və ya növbəti ipucunu aç.'; P.msgType = 'wrong'; }
+    } else if(a === 'next'){
+      if(P.clue < 2){ P.clue++; if(!done){ P.msg = ''; P.msgType = ''; } }
+      else if(!done){ P.gaveUp = true; P.msg = `🏳️ Təslim oldun. Cavab: ${answer}`; P.msgType = 'info'; }
+    } else if(a === 'ready'){
+      if(!done) return;
+      P.ready = true;
+      if(G.p[0].ready && G.p[1].ready) return advance();
     }
+    pushViews();
   }
 
-  function applySnap(s){
-    if(role !== 'guest' || !state || !state.online) return;
-    state.currentRound = s.round;
-    state.currentPlayer = state.players[s.round - 1];
-    state.clueIdx = s.clueIdx; state.roundOver = s.roundOver;
-    state.multiAnswered = s.multi; state.lockedThisClue = s.locked;
-    state.scores = s.scores; state.roundPoints = s.rp;
-    $('roundNum').textContent = s.round;
-    updateScores(); showClues(); setInputsEnabled();
-    showMsg(s.msg.text, s.msg.type);
-    $('btnNext').style.display = s.roundOver ? 'none' : '';
-    $('btnNext').textContent = s.nextText;
-    const c = $('btnContinue');
-    c.style.display = s.roundOver ? '' : 'none';
-    c.textContent = s.contText;
-    const inp = $('in2');
-    if(inp && !inp.disabled) inp.focus();
+  function advance(){
+    G.history.push({ name: G.order[G.round - 1], pts: [G.p[0].pts, G.p[1].pts] });
+    if(G.round >= G.order.length){
+      const end = { t: 'end', scores: G.scores, history: G.history };
+      send(end); showEnd(end); return;
+    }
+    G.round++; G.p = [fresh(), fresh()];
+    pushViews();
   }
 
-  /* ---------- Host tərəfi ---------- */
-  function startOnlineGame(){
-    const names = pickOrder();
-    active = true;
-    send({ t: 'start', order: names.map(p => p.name) });
-    const realPick = window.pickOrder;
-    window.pickOrder = () => names;
-    try{ startGame('multi'); } finally { window.pickOrder = realPick; }
-    state.online = true;
-    localLayout();
-    broadcast();
-  }
-
-  function broadcast(){
-    if(!active || role !== 'host' || !state || !state.currentPlayer) return;
-    const m = $('msg');
-    send({ t: 'snap', s: {
-      round: state.currentRound, clueIdx: state.clueIdx, roundOver: state.roundOver,
-      multi: state.multiAnswered, locked: state.lockedThisClue, scores: state.scores, rp: state.roundPoints,
-      msg: { text: m.textContent, type: m.className.replace('msg', '').trim() },
-      nextText: $('btnNext').textContent, contText: $('btnContinue').textContent
-    }});
-  }
+  function doAct(a, text){ if(role === 'host') act(0, a, text); else send({ t: 'act', a, text }); }
 
   function onMessage(m){
     if(!m || !m.t) return;
     if(role === 'guest'){
-      if(m.t === 'start') guestStart(m.order);
-      else if(m.t === 'snap') applySnap(m.s);
-      else if(m.t === 'end'){ state.scores = m.scores; state.history = m.history; _endGame(); }
-    } else if(role === 'host' && active){
-      if(m.t === 'guess' && typeof m.text === 'string'){
-        $('in2').value = m.text.slice(0, 60);
-        submitGuess2(1);
-      } else if(m.t === 'next') nextClue();
-      else if(m.t === 'cont') nextPlayer();
-      else if(m.t === 'again') startOnlineGame();
+      if(m.t === 'start') setupGameUI(m.order);
+      else if(m.t === 'view' && active) render(m.v);
+      else if(m.t === 'end') showEnd(m);
+    } else if(role === 'host'){
+      if(m.t === 'act') act(1, m.a, m.text);
+      else if(m.t === 'again') hostNewGame();
     }
   }
 
-  /* ---------- Mövcud funksiyaları sarmala ---------- */
-  const _sg2 = submitGuess2, _next = nextClue, _cont = nextPlayer, _show = showPlayer,
-        _end = endRound, _endGame = endGame, _back = backToStart, _again = playAgain;
+  /* ---------- Mövcud düymələri onlayn rejimə yönləndir ---------- */
+  const _sg = submitGuess, _next = nextClue, _cont = nextPlayer,
+        _endGame = endGame, _back = backToStart, _again = playAgain;
 
-  window.submitGuess2 = function(i){
-    if(!active) return _sg2(i);
-    if(role === 'guest'){
-      const inp = $('in2'); const v = inp.value.trim();
-      if(!v || inp.disabled) return;
-      send({ t: 'guess', text: v }); inp.value = ''; return;
-    }
-    _sg2(i); broadcast();
+  window.submitGuess = function(){
+    if(!active) return _sg();
+    const inp = $('in1'); const v = inp.value.trim();
+    if(!v || inp.disabled) return;
+    doAct('guess', v); inp.select();
   };
-  window.nextClue = function(){
-    if(active && role === 'guest') return send({ t: 'next' });
-    _next(); if(active) broadcast();
-  };
-  window.nextPlayer = function(){
-    if(active && role === 'guest') return send({ t: 'cont' });
-    _cont(); if(active) broadcast();
-  };
-  window.showPlayer = function(){ _show(); if(active) broadcast(); };
-  window.endRound = function(){ _end(); if(active) broadcast(); };
-  window.endGame = function(){
-    _endGame();
-    if(active && role === 'host') send({ t: 'end', scores: state.scores, history: state.history });
-  };
+  window.nextClue = function(){ if(!active) return _next(); doAct('next'); };
+  window.nextPlayer = function(){ if(!active) return _cont(); doAct('ready'); };
   window.backToStart = function(){ cleanup(); _back(); };
   window.playAgain = function(){
     if(active && role === 'guest') return send({ t: 'again' });
-    if(active && role === 'host') return startOnlineGame();
+    if(active && role === 'host') return hostNewGame();
     _again();
   };
 })();
