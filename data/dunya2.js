@@ -34,7 +34,7 @@ P('Frenkie de Jong','de jong|frenki','1997-05-12','Niderland','Barselona','Vilye
 P('Nicolò Barella','barella','1997-02-07','İtaliya','Inter','Kalyari; Komo (icarə); Inter','CM',175,23,'Avro 2020, Serie A');
 P('Theo Hernández','theo','1997-10-06','Fransa','Əl-Hilal','Atletico Madrid; Alaves (icarə); Real Madrid; Real Sosyedad (icarə); Milan; Əl-Hilal','LB',184,19,'Serie A (2022), Millətlər Liqası (2021)');
 P('Viktor Gyökeres','gyokeres|gyekeres','1998-06-04','İsveç','Arsenal','Brayton; Sankt-Pauli (icarə); Koventri; Sportinq; Arsenal','ST',187,'9, 14','Premyer Liqa (2026), Portuqaliya çempionu (2024, 2025)');
-P('Bradley Barcola','barcola','2002-09-02','Fransa','PSG','Lion; PSG','LW',182,29,'Çempionlar Liqası (2025, 2026)');
+P('Bradley Barcola','barcola','2002-09-02','Fransa','Liverpul','Lion; PSG; Liverpul','LW',182,29,'Çempionlar Liqası (2025, 2026)');
 P('Warren Zaïre-Emery','zaire emery|zaire','2006-03-08','Fransa','PSG','PSG','CM',178,33,'Çempionlar Liqası (2025, 2026)');
 P('Nuno Mendes','mendes','2002-06-19','Portuqaliya','PSG','Sportinq; PSG (icarə); PSG','LB',176,25,'Çempionlar Liqası (2025, 2026), Millətlər Liqası (2025)');
 P('Joško Gvardiol','gvardiol','2002-01-23','Xorvatiya','Mançester Siti','Dinamo Zaqreb; RB Leypsiq; Mançester Siti','CB',185,24,'Premyer Liqa (2024), DÇ 3-cü yer (2022)');
