@@ -1,6 +1,6 @@
 G('dunya');
 // Türkiyədə oynayan
-P('Mauro Icardi','icardi','1993-02-19','Argentina','Qalatasaray','Barselona B; Sampdoriya; Inter; PSG; Qalatasaray (icarə); Qalatasaray','ST',181,'9, 7, 18, 9','Liqa 1 (3), Türkiyə Super Liqası (2023, 2024, 2025), Serie A qol kralı (2)');
+P('Mauro Icardi','icardi','1993-02-19','Argentina','Klubsuz (azad agent)','Barselona B; Sampdoriya; Inter; PSG; Qalatasaray (icarə); Qalatasaray','ST',181,'9, 7, 18, 9','Liqa 1 (3), Türkiyə Super Liqası (2023, 2024, 2025), Serie A qol kralı (2)');
 P('Edin Višća','visca|edin visca','1990-02-17','Bosniya və Herseqovina','Trabzonspor','Jeljeznicar; Başakşehir; Trabzonspor','RW',172,7,'Türkiyə Super Liqası (2020, Başakşehir; 2022, Trabzonspor)');
 // İngiltərə, Şotlandiya, İrlandiya
 P('Jack Grealish','grealish','1995-09-10','İngiltərə','Mançester Siti','Aston Villa; Notts County (icarə); Mançester Siti; Everton (icarə)','LW',180,'10, 18, 10','Çempionlar Liqası (2023), Premyer Liqa (2023, 2024)');
