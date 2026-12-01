@@ -132,6 +132,23 @@
   @media (prefers-reduced-motion: reduce){
     #intro *{animation-duration:.01s!important;animation-delay:0s!important}
   }
+
+  /* ============ KARYERA YOLU ============ */
+  .sec{font-family:'Big Shoulders Display',system-ui,sans-serif;font-weight:900;font-size:26px;letter-spacing:.5px;margin-bottom:10px}
+  .c-card{padding:18px 12px;margin-bottom:14px}
+  .c-title{text-align:center;color:var(--muted);font-size:13px;margin-bottom:12px}
+  .c-path{display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-start;gap:6px 4px}
+  .c-step{width:84px;text-align:center;opacity:0;transform:translateY(10px) scale(.9);animation:cin .45s cubic-bezier(.2,1.3,.4,1) forwards}
+  .c-badge{width:58px;height:66px;margin:0 auto;display:flex;align-items:center;justify-content:center}
+  .c-badge img{max-width:58px;max-height:62px;object-fit:contain;filter:drop-shadow(0 4px 6px rgba(0,0,0,.4))}
+  .c-badge svg{width:54px;height:63px;filter:drop-shadow(0 4px 6px rgba(0,0,0,.4))}
+  .c-step span{display:block;font-size:12.5px;font-weight:600;line-height:1.2;margin-top:6px;word-break:break-word}
+  .c-step small{display:inline-block;margin-top:3px;font-size:10.5px;color:var(--gold);border:1px solid #5c4419;border-radius:6px;padding:0 5px}
+  .c-arrow{align-self:center;margin-top:-22px;color:var(--gold);font-size:16px;opacity:0;animation:pop .3s forwards}
+  .c-hints{margin-bottom:14px;flex-wrap:wrap;gap:6px 18px}
+  @keyframes cin{to{opacity:1;transform:none}}
+  @media(max-width:420px){.c-step{width:74px}.c-badge{width:50px;height:58px}.c-badge img{max-width:50px;max-height:54px}.c-badge svg{width:47px;height:55px}}
+  @media (prefers-reduced-motion: reduce){.c-step,.c-arrow{animation-duration:.01s!important;animation-delay:0s!important}}
 </style>
 <script>
 /* ============ MƏLUMAT FORMATI ============
@@ -203,6 +220,7 @@ function P(name, aliases, dob, nation, club, career, pos, height, nums, awards){
     <h1>FUTBOL QUIZ</h1>
     <p class="sub">İpuclarına bax, futbolçunu tap. Nə qədər tez tapsan, o qədər çox xal alarsan.</p>
     <div class="card">
+      <h2 class="sec">🧩 İpucuları ilə</h2>
       <b>Xal sistemi</b>
       <div class="rules">
         <div class="rule"><b>10</b><span>1-ci ipucu</span><small>Milli komanda, klub, təvəllüd</small></div>
@@ -215,6 +233,16 @@ function P(name, aliases, dob, nation, club, career, pos, height, nums, awards){
       </div>
       <button class="btn-ghost" style="width:100%;margin-top:12px" onclick="onlineMenu()">🌐 Onlayn — 2 ayrı telefon</button>
       <p class="sub" style="margin:8px 0 0;font-size:13px" id="poolInfo"></p>
+    </div>
+    <div class="card" style="margin-top:16px">
+      <h2 class="sec">🛤️ Karyera yolu ilə</h2>
+      <p class="sub" style="margin:0 0 14px;text-align:left">Futbolçunun klubları emblemləri ilə sıra ilə göstərilir — başladığı klubdan son klubuna qədər. Kim olduğunu tap.</p>
+      <div class="rules">
+        <div class="rule"><b>10</b><span>İpucusuz</span></div>
+        <div class="rule"><b>6</b><span>+ milli komanda</span></div>
+        <div class="rule"><b>3</b><span>+ mövqe, il</span></div>
+      </div>
+      <button class="btn-main" style="width:100%;margin-top:16px" onclick="startCareer()">▶ Karyera yolu ilə oyna</button>
     </div>
   </section>
 
@@ -232,6 +260,31 @@ function P(name, aliases, dob, nation, club, career, pos, height, nums, awards){
       </div>
       <div class="msg info" id="onlineStatus"></div>
       <button class="btn-ghost" style="margin-top:10px" onclick="backToStart()">⟵ Ana səhifə</button>
+    </div>
+  </section>
+
+  <!-- KARYERA YOLU -->
+  <section id="careerScreen" class="screen">
+    <div class="top">
+      <div class="round">Raund <b id="cRound">1</b> / <span id="cTotal">10</span></div>
+      <div class="scores"><div class="score p1"><span>Xal</span><b id="cScore">0</b></div></div>
+    </div>
+    <div class="worth"><div>Bu mərhələdə düzgün cavab: <b id="cWorth">10</b> xal</div></div>
+    <div class="card c-card">
+      <div class="c-title">Karyera yolu</div>
+      <div class="c-path" id="cPath"></div>
+    </div>
+    <div class="clue c-hints" id="cHints" style="display:none"></div>
+    <div class="guess">
+      <div class="guess-row"><input id="cIn" placeholder="Futbolçunun adını yaz..." autocomplete="off"><button class="btn-main" id="cCheck" onclick="careerGuess()">Yoxla</button></div>
+    </div>
+    <div class="actions">
+      <button class="btn-warn" id="cHint" onclick="careerHint()">💡 İpucu al</button>
+      <button class="btn-ghost" id="cNext" onclick="careerNext()" style="display:none">Növbəti futbolçu ▶</button>
+    </div>
+    <div class="msg" id="cMsg"></div>
+    <div style="text-align:center;margin-top:10px">
+      <button class="btn-ghost" style="padding:8px 14px;font-size:13px" onclick="backToStart()">⟵ Ana səhifə</button>
     </div>
   </section>
 
@@ -616,5 +669,7 @@ updatePoolInfo();
 </script>
 <script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js"></script>
 <script src="online.js"></script>
+<script src="data/badges.js"></script>
+<script src="career.js"></script>
 </body>
 </html>
