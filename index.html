@@ -142,9 +142,27 @@ function P(name, aliases, dob, nation, club, career, pos, height, nums, awards){
       </div>
       <div class="modes">
         <button class="btn-main" onclick="startGame('single')">👤 Tək Oyunçu</button>
-        <button class="btn-alt" onclick="startGame('multi')">👥 İki Oyunçu</button>
+        <button class="btn-alt" onclick="startGame('multi')">👥 İki Oyunçu (bir cihaz)</button>
       </div>
+      <button class="btn-ghost" style="width:100%;margin-top:12px" onclick="onlineMenu()">🌐 Onlayn — 2 ayrı telefon</button>
       <p class="sub" style="margin:8px 0 0;font-size:13px" id="poolInfo"></p>
+    </div>
+  </section>
+
+  <!-- ONLINE -->
+  <section id="onlineScreen" class="screen">
+    <div class="card" style="text-align:center">
+      <h2 style="margin-bottom:6px">🌐 Onlayn oyun</h2>
+      <p class="sub" style="margin:0 0 18px">İki oyunçu ayrı telefonlardan oynayır. Biri otaq yaradır, digəri kodu yazıb qoşulur.</p>
+      <button class="btn-main" style="width:100%" onclick="onlineHost()">🏠 Otaq yarat</button>
+      <div id="onlineCodeShow" style="font-size:48px;font-weight:800;letter-spacing:8px;color:var(--gold);margin:14px 0 4px;min-height:58px"></div>
+      <p class="sub" style="margin:8px 0">— və ya —</p>
+      <div class="guess-row">
+        <input id="onlineCode" inputmode="numeric" maxlength="4" placeholder="4 rəqəmli kod" autocomplete="off" style="text-align:center;font-size:20px;letter-spacing:4px">
+        <button class="btn-alt" onclick="onlineJoin()">Qoşul</button>
+      </div>
+      <div class="msg info" id="onlineStatus"></div>
+      <button class="btn-ghost" style="margin-top:10px" onclick="backToStart()">⟵ Ana səhifə</button>
     </div>
   </section>
 
@@ -527,5 +545,7 @@ function updatePoolInfo(){
 }
 updatePoolInfo();
 </script>
+<script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js"></script>
+<script src="online.js"></script>
 </body>
 </html>
