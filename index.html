@@ -235,7 +235,7 @@ let state = {};
 function norm(s){
   return s.toLowerCase()
     .replace(/ə/g,'e').replace(/ı/g,'i').replace(/ş/g,'s').replace(/ç/g,'c')
-    .replace(/ğ/g,'g').replace(/ö/g,'o').replace(/ü/g,'u')
+    .replace(/ğ/g,'g').replace(/ö/g,'o').replace(/ü/g,'u').replace(/[ðđ]/g,'d').replace(/þ/g,'th').replace(/ø/g,'o').replace(/æ/g,'ae').replace(/ł/g,'l').replace(/ß/g,'ss')
     .normalize('NFD').replace(/[̀-ͯ]/g,'')
     .replace(/[^a-z0-9 ]/g,'').replace(/\s+/g,' ').trim();
 }
