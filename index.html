@@ -481,7 +481,7 @@ function setupAutocomplete(input, onPick){
 /* Qarışdırır və son oyunlarda ilk çıxan futbolçuları yenidən birinci qoymur */
 let recentFirstMem = [];
 function pickOrder(){
-  const pool = window.catPool ? catPool('hint') : PLAYERS;
+  let pool = window.catPool ? catPool('hint') : PLAYERS; if(!pool.length) pool = PLAYERS;
   let order = shuffle(pool).slice(0, Math.min(TOTAL_ROUNDS, PLAYERS.length));
   let recent = recentFirstMem;
   try{ const s = localStorageGet('fq_recent_first'); if(s) recent = JSON.parse(s); }catch(e){}
