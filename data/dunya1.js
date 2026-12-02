@@ -16,7 +16,7 @@ P('Harry Kane','kane|keyn','1993-07-28','İngiltərə','Bayern','Tottenhem; Leyt
 P('Bukayo Saka','saka','2001-09-05','İngiltərə','Arsenal','Arsenal','RW',178,'87, 77, 7','Premyer Liqa (2026), İngiltərə Kuboku (2020)');
 P('Rodri','rodri hernandez','1996-06-22','İspaniya','Barselona','Vilyarreal; Atletico Madrid; Mançester Siti; Barselona','DM',191,'16','Qızıl Top (2024), Çempionlar Liqası (2023), Avro 2024, Dünya Kuboku (2026), DÇ-2026 ən yaxşı oyunçusu (Qızıl Top)');
 P('Antoine Griezmann','griezmann|qrizmann','1991-03-21','Fransa','Orlando Siti','Real Sosyedad; Atletico Madrid; Barselona; Atletico Madrid; Orlando Siti','SS',176,'7, 17, 8','Dünya Kuboku (2018), Avropa Liqası (2018)');
-P('Karim Benzema','benzema','1987-12-19','Fransa','Əl-Hilal','Lion; Real Madrid; Əl-İttihad; Əl-Hilal','ST',185,'9, 11','Qızıl Top (2022), Çempionlar Liqası (5)');
+P('Karim Benzema','benzema','1987-12-19','Fransa','Klubsuz (azad agent)','Lion; Real Madrid; Əl-İttihad; Əl-Hilal','ST',185,'9, 11','Qızıl Top (2022), Çempionlar Liqası (5)');
 P('Sadio Mané','mane','1992-04-10','Seneqal','Əl-Nəsr','Metz; Zalsburq; Sauthempton; Liverpul; Bayern; Əl-Nəsr','LW',174,'19, 10, 17','Çempionlar Liqası (2019), Premyer Liqa (2020), Afrika Kuboku');
 P('Manuel Neuer','neuer|noyer','1986-03-27','Almaniya','Bayern','Şalke; Bayern','GK',193,1,'Dünya Kuboku (2014), Çempionlar Liqası (2013, 2020)');
 P('Joshua Kimmich','kimmich','1995-02-08','Almaniya','Bayern','Ştutqart akademiyası; RB Leypsiq; Bayern','DM',177,'32, 6','Çempionlar Liqası (2020), Bundesliqa (10)');
@@ -40,7 +40,7 @@ P('Ousmane Dembélé','dembele','1997-05-15','Fransa','PSG','Renn; Borussiya Dor
 P('Serge Gnabry','gnabry','1995-07-14','Almaniya','Bayern','Arsenal; Vest Bromviç (icarə); Verder; Hoffenheym (icarə); Bayern','RW',176,'22, 7','Çempionlar Liqası (2020), Bundesliqa');
 P('Bernardo Silva','bernardo','1994-08-10','Portuqaliya','Real Madrid','Benfika; Monako; Mançester Siti; Real Madrid','CM',173,20,'Çempionlar Liqası (2023), Premyer Liqa (6)');
 P('Son Heung-min','son|heung min','1992-07-08','Cənubi Koreya','Los-Anceles FC','Hamburq; Bayer Leverkuzen; Tottenhem; Los-Anceles FC','LW',183,7,'Avropa Liqası (2025), Premyer Liqa Qızıl Butsu (2022), Puskás mükafatı');
-P('Paulo Dybala','dybala|dibala','1993-11-15','Argentina','Boka Xuniors','Instituto; Palermo; Yuventus; Roma; Boka Xuniors','SS',177,'21, 10','Serie A (5), İtaliya Kuboku (4), İtaliya Super Kuboku (2), Serie B (2013/14, Palermo), Dünya Kuboku (2022), Finalissima (2022)');
+P('Paulo Dybala','dybala|dibala','1993-11-15','Argentina','Roma','Instituto; Palermo; Yuventus; Roma; Boka Xuniors; Roma','SS',177,'21, 10','Serie A (5), İtaliya Kuboku (4), İtaliya Super Kuboku (2), Serie B (2013/14, Palermo), Dünya Kuboku (2022), Finalissima (2022)');
 P('Luis Suárez','suarez|suares','1987-01-24','Uruqvay','Inter Mayami','Nasyonal; Qroningen; Ayaks; Liverpul; Barselona; Atletico Madrid; Nasyonal; Qremio; Inter Mayami','ST',182,'7, 9','Çempionlar Liqası (2015), Kopa Amerika (2011), Avropa Qızıl Butsu (2)');
 P('Gianluigi Donnarumma','donnarumma','1999-02-25','İtaliya','Mançester Siti','Milan; PSG; Mançester Siti','GK',196,'99, 25, 1','Avro 2020 (turnirin ən yaxşısı), Çempionlar Liqası (2025)');
 P('Antonio Rüdiger','rudiger|rudiger','1993-03-03','Almaniya','Real Madrid','Ştutqart; Roma; Çelsi; Real Madrid','CB',190,'2, 22','Çempionlar Liqası (2021 Çelsi, 2024 Real Madrid), FA Kuboku (2018, Çelsi), Avropa Liqası (2019, Çelsi), UEFA Super Kuboku, Klublar Dünya Kuboku, La Liqa, Kral Kuboku, İspaniya Super Kuboku');

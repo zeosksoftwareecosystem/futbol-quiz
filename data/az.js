@@ -1,6 +1,6 @@
 G('az');
-P('Mahir Emreli','emreli|mahir','1997-07-01','Azərbaycan','Kaiserslautern','Bakı; Qarabağ; Legiya; Dinamo Zaqreb; Konyaspor (icarə); Nürnberq; Kaiserslautern','ST',187,'','Azərbaycan Premyer Liqası, Polşa çempionu (2021), Xorvatiya çempionu');
-P('Ramil Şeydayev','seydayev|sheydaev|ramil','1996-03-15','Azərbaycan','Qarabağ','Zenit-2; Trabzonspor; Jilina (icarə); Keşlə; Sabah; Qarabağ','ST',187,'','Azərbaycan Premyer Liqası (2017/18, 2021/22, 2022/23), Azərbaycan Kuboku (2021/22), Rusiya Premyer Liqası (2014/15, Zenit)');
+P('Mahir Emreli','emreli|mahir','1997-07-01','Azərbaycan','Raków','Bakı; Qarabağ; Legiya; Dinamo Zaqreb; Konyaspor (icarə); Nürnberq; Kaiserslautern; Raków','ST',187,'','Azərbaycan Premyer Liqası, Polşa çempionu (2021), Xorvatiya çempionu');
+P('Ramil Şeydayev','seydayev|sheydaev|ramil','1996-03-15','Azərbaycan','Soçi','Zenit-2; Trabzonspor; Jilina (icarə); Keşlə; Sabah; Qarabağ; Soçi','ST',187,'','Azərbaycan Premyer Liqası (2017/18, 2021/22, 2022/23), Azərbaycan Kuboku (2021/22), Rusiya Premyer Liqası (2014/15, Zenit)');
 P('Emin Mahmudov','mahmudov|makhmudov','1992-04-27','Azərbaycan','Neftçi','Saturn-2; Neftçi; Boavista (icarə); Neftçi','AM',0,'','Azərbaycan Premyer Liqası (2020/21, Neftçi), Azərbaycanın ilin futbolçusu (2021, 2022)');
 P('Bədavi Hüseynov','bedavi','1991-07-11','Azərbaycan','*Qarabağ','Anji-2; Qarabağ','CB',0,55,'Azərbaycan çempionu (dəfələrlə), Çempionlar Liqası qrup mərhələsi (2017)');
 P('Qara Qarayev','qarayev|garayev','1992-10-12','Azərbaycan','Qarabağ','Qarabağ','DM',0,2,'Azərbaycan çempionu (10-dan çox), Çempionlar Liqası qrup mərhələsi (2017)');
