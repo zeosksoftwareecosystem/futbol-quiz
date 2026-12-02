@@ -1,7 +1,7 @@
 G('az');
 P('Mahir Emreli','emreli|mahir','1997-07-01','Azərbaycan','Kaiserslautern','Bakı; Qarabağ; Legiya; Dinamo Zaqreb; Konyaspor (icarə); Nürnberq; Kaiserslautern','ST',187,'','Azərbaycan Premyer Liqası, Polşa çempionu (2021), Xorvatiya çempionu');
-P('Ramil Şeydayev','seydayev|sheydaev|ramil','1996-03-15','Azərbaycan','Qarabağ','Zenit-2; Trabzonspor; Jilina (icarə); Keşlə; Sabah; Qarabağ','ST',187,'','Azərbaycan Premyer Liqası');
-P('Emin Mahmudov','mahmudov|makhmudov','1992-04-27','Azərbaycan','Neftçi','Saturn-2; Neftçi; Boavista (icarə); Neftçi','AM',0,'','Azərbaycan çempionu (Neftçi)');
+P('Ramil Şeydayev','seydayev|sheydaev|ramil','1996-03-15','Azərbaycan','Qarabağ','Zenit-2; Trabzonspor; Jilina (icarə); Keşlə; Sabah; Qarabağ','ST',187,'','Azərbaycan Premyer Liqası (2017/18, 2021/22, 2022/23), Azərbaycan Kuboku (2021/22), Rusiya Premyer Liqası (2014/15, Zenit)');
+P('Emin Mahmudov','mahmudov|makhmudov','1992-04-27','Azərbaycan','Neftçi','Saturn-2; Neftçi; Boavista (icarə); Neftçi','AM',0,'','Azərbaycan Premyer Liqası (2020/21, Neftçi), Azərbaycanın ilin futbolçusu (2021, 2022)');
 P('Bədavi Hüseynov','bedavi','1991-07-11','Azərbaycan','*Qarabağ','Anji-2; Qarabağ','CB',0,55,'Azərbaycan çempionu (dəfələrlə), Çempionlar Liqası qrup mərhələsi (2017)');
 P('Qara Qarayev','qarayev|garayev','1992-10-12','Azərbaycan','Qarabağ','Qarabağ','DM',0,2,'Azərbaycan çempionu (10-dan çox), Çempionlar Liqası qrup mərhələsi (2017)');
 P('Kamran Ağayev','agayev|kamran','1986-02-09','Azərbaycan','*Sumqayıt','Turan Tovuz; Xəzər Lənkəran; Kayseri Erciyesspor; Boluspor; Sumqayıt','GK',0,'','Azərbaycan Kuboku, Azərbaycan ilin futbolçusu');
@@ -9,9 +9,9 @@ P('Rəşad Sadıqov','sadiqov|resad|rashad sadygov','1982-06-16','Azərbaycan','
 P('Qurban Qurbanov','qurbanov|gurban gurbanov','1972-04-13','Azərbaycan','*İnter Bakı','Kəpəz; Turan Tovuz; Neftçi; Dinamo Stavropol; Fakel Voronej; Neftçi; İnter Bakı','ST',0,'','Milli komandanın tarixən ən yaxşı bombardirlərindən biri; məşqçi kimi Qarabağla Çempionlar Liqası');
 P('Anatoli Banişevski','banisevski|banishevski','1946-02-23†1997-12-10','Azərbaycan','*Neftçi','Neftçi','ST',0,'','Dünya Çempionatı 4-cü yer (1966, SSRİ), SSRİ çempionatının bürünc medalı (1966)');
 P('Vəli Qasımov','qasimov|veli kasumov','1968-10-04','Azərbaycan','*Albacete','Neftçi; Spartak Moskva; Dinamo Moskva; Betis; Albacete; Eclesia','ST',0,'','SSRİ/Rusiya liqası oyunçusu, Azərbaycanlı ilk La Liqa bombardirlərindən');
-P('Nazim Süleymanov','suleymanov','1965-02-17','Azərbaycan','*Jemçujina Soçi','Neftçi; Spartak Vladiqafqaz; Jemçujina Soçi','ST',0,'','Rusiya çempionu (1995, Alaniya)');
+P('Nazim Süleymanov','suleymanov','1965-02-17','Azərbaycan','*Jemçujina Soçi','Neftçi; Spartak Vladiqafqaz; Jemçujina Soçi','ST',0,'','Rusiya Yüksək Liqası (1995, Alaniya)');
 P('Zaur Tağızadə','tagizade|tağızadə|zaur','1979-02-21','Azərbaycan','*Neftçi','Neftçi','AM',0,'','Azərbaycan milli komandasında 40 oyun');
 P('Mahmud Qurbanov','mahmud qurbanov|gurbanov','1973-05-10','Azərbaycan','*Neftçi','Kəpəz; Neftçi; Şəmkir; Bakı; Neftçi','CM',0,'','Azərbaycan çempionu — rekord 12 dəfə, 6 fərqli klubla');
-P('Vüqar Nadirov','nadirov|vuqar','1987-06-15','Azərbaycan','*Səbail','Qarabağ; Xəzər Lənkəran; Qəbələ; İnter Bakı; Səbail','RW',0,'','Azərbaycan çempionu (Qarabağ)');
+P('Vüqar Nadirov','nadirov|vuqar','1987-06-15','Azərbaycan','*Səbail','Qarabağ; Xəzər Lənkəran; Qəbələ; İnter Bakı; Səbail','RW',0,'','Azərbaycan Premyer Liqası (2013/14, 2014/15, 2016/17, Qarabağ)');
 P('Elvin Cəfərquliyev','cefarquliyev|cafarguliyev|elvin','2000-10-26','Azərbaycan','Qarabağ','Qarabağ','LB',0,'','Azərbaycan çempionu (Qarabağ), Çempionlar Liqası liqa mərhələsi (2025/26)');
 P('Samir Ələkbərov','elekberov|alakbarov|samir','1968-10-08','Azərbaycan','*Neftçi','Neftçi; Makkabi Petah-Tikva; Neftçi','ST',0,'','Azərbaycan ilin futbolçusu (1991, 1992, 1993), milli komandada 16 oyun');

@@ -10,9 +10,9 @@ P('Zinedine Zidane','zidane|zidan','1972-06-23','Fransa','*Real Madrid','Kann; B
 P('Andrés Iniesta','iniesta','1984-05-11','İspaniya','*Emirates Club','Barselona; Vissel Kobe; Emirates Club','CM',171,'24, 8','Dünya Kuboku (2010, final qolu), Avro (2), Çempionlar Liqası (4)');
 P('Xavi Hernández','xavi|xavi hernandez','1980-01-25','İspaniya','*Əl-Sadd','Barselona; Əl-Sadd','CM',170,6,'Dünya Kuboku (2010), Avro (2008, 2012), Çempionlar Liqası (4)');
 P('Thierry Henry','henry|anri','1977-08-17','Fransa','*Nyu-York Red Bulls','Monako; Yuventus; Arsenal; Barselona; Nyu-York Red Bulls','ST',188,'14, 12','Dünya Kuboku (1998), Avro 2000, Çempionlar Liqası (2009)');
-P('Paolo Maldini','maldini','1968-06-26','İtaliya','*Milan','Milan','LB',186,3,'Çempionlar Liqası (5), Serie A (7)');
+P('Paolo Maldini','maldini','1968-06-26','İtaliya','*Milan','Milan','LB',186,3,'Çempionlar Liqası (5), Serie A (7), İtaliya Kuboku (1), Avropa Super Kuboku (5), Klublararası Kubok (2)');
 P('Sergio Ramos','ramos','1986-03-30','İspaniya','Monterrey','Sevilya; Real Madrid; PSG; Sevilya; Monterrey','CB',184,'4, 93','Dünya Kuboku (2010), Avro (2), Çempionlar Liqası (4)');
-P('Gareth Bale','bale|beyl','1989-07-16','Uels','*Los-Anceles FC','Sauthempton; Tottenhem; Real Madrid; Tottenhem (icarə); Los-Anceles FC','RW',185,'3, 11, 9','Çempionlar Liqası (5)');
+P('Gareth Bale','bale|beyl','1989-07-16','Uels','*Los-Anceles FC','Sauthempton; Tottenhem; Real Madrid; Tottenhem (icarə); Los-Anceles FC','RW',185,'3, 11, 9','Çempionlar Liqası (5), La Liqa (2), Kral Kuboku (2), Klublar Dünya Kuboku (2), UEFA Super Kuboku (2)');
 P('Zlatan Ibrahimović','ibrahimovic|zlatan','1981-10-03','İsveç','*Milan','Malmö; Ayaks; Yuventus; Inter; Barselona; Milan; PSG; Mançester Yunayted; LA Galaxy; Milan','ST',195,'9, 8, 10, 11','Serie A, La Liqa, Liqa 1, Avropa Liqası (2017)');
 P('Eden Hazard','hazard|azar','1991-01-07','Belçika','*Real Madrid','Lill; Çelsi; Real Madrid','LW',175,'10, 7','Premyer Liqa (2015, 2017), Avropa Liqası (2), Çempionlar Liqası (2022)');
 P('Wayne Rooney','rooney|runi','1985-10-24','İngiltərə','*Derbi','Everton; Mançester Yunayted; Everton; DC United; Derbi','SS',176,'18, 8, 10','Çempionlar Liqası (2008), Premyer Liqa (5)');
@@ -21,7 +21,7 @@ P('Frank Lampard','lampard','1978-06-20','İngiltərə','*Nyu-York Siti','Vest H
 P('Rio Ferdinand','ferdinand','1978-11-07','İngiltərə','*QPR','Vest Hem; Bornmut (icarə); Lids; Mançester Yunayted; QPR','CB',189,5,'Çempionlar Liqası (2008), Premyer Liqa (6)');
 P('John Terry','terry','1980-12-07','İngiltərə','*Aston Villa','Çelsi; Nottingem (icarə); Aston Villa','CB',187,26,'Çempionlar Liqası (2012), Premyer Liqa (5)');
 P('Ashley Cole','ashley cole','1980-12-20','İngiltərə','*Derbi','Arsenal; Kristal Pelas (icarə); Çelsi; Roma; LA Galaxy; Derbi','LB',176,3,'Çempionlar Liqası (2012), Premyer Liqa (3)');
-P('Gianluigi Buffon','buffon|bufon','1978-01-28','İtaliya','*Parma','Parma; Yuventus; PSG; Yuventus; Parma','GK',192,1,'Dünya Kuboku (2006), Serie A (10)');
+P('Gianluigi Buffon','buffon|bufon','1978-01-28','İtaliya','*Parma','Parma; Yuventus; PSG; Yuventus; Parma','GK',192,1,'Serie A (10), İtaliya Kuboku (6), İtaliya Super Kuboku (7), Dünya Kuboku (2006)');
 P('Alessandro Del Piero','del piero','1974-11-09','İtaliya','*Delhi Dynamos','Padova; Yuventus; Sidney FC; Delhi Dynamos','SS',174,10,'Dünya Kuboku (2006), Çempionlar Liqası (1996)');
 P('Francesco Totti','totti','1976-09-27','İtaliya','*Roma','Roma','SS',180,10,'Dünya Kuboku (2006), Serie A (2001), Avropa Qızıl Butsu (2007)');
 P('Andrea Pirlo','pirlo','1979-05-19','İtaliya','*Nyu-York Siti','Breşiya; Inter; Reccina (icarə); Milan; Yuventus; Nyu-York Siti','DM',177,21,'Dünya Kuboku (2006), Çempionlar Liqası (2)');
@@ -35,12 +35,12 @@ P('Roberto Carlos','carlos|roberto carlos','1973-04-10','Braziliya','*Delhi Dyna
 P('Cafu','kafu','1970-06-07','Braziliya','*Milan','Sao Paulu; Real Saraqosa; Palmeyras; Roma; Milan','RB',176,2,'Dünya Kuboku (1994, 2002), Çempionlar Liqası (2007)');
 P('Kaká','kaka','1982-04-22','Braziliya','*Orlando Siti','Sao Paulu; Milan; Real Madrid; Milan; Orlando Siti','AM',186,'22, 8, 10','Qızıl Top (2007), Dünya Kuboku (2002), Çempionlar Liqası (2007)');
 P('Rivaldo','rivaldo','1972-04-19','Braziliya','*Moji-Mirim','Korintians; Palmeyras; Deportivo; Barselona; Milan; Olimpiakos; AEK; Bunyodkor; Moji-Mirim','AM',186,'10, 11','Qızıl Top (1999), Dünya Kuboku (2002)');
-P('Adriano','adriano leite','1982-02-17','Braziliya','*Miami United','Flamenqo; Inter; Fiorentina (icarə); Parma; Inter; Roma; Korintians; Miami United','ST',189,'10, 9','Kopa Amerika (2004), Serie A');
+P('Adriano','adriano leite','1982-02-17','Braziliya','*Miami United','Flamenqo; Inter; Fiorentina (icarə); Parma; Inter; Roma; Korintians; Miami United','ST',189,'10, 9','Serie A (2006, Inter), İtaliya Super Kuboku (2005, Inter), Kopa América (2004, Braziliya)');
 P('Gabriel Batistuta','batistuta|batigol','1969-02-01','Argentina','*Əl-Arabi','Nyuells; River Pleyt; Boka Xuniors; Fiorentina; Roma; Inter; Əl-Arabi','ST',185,'9, 18','Serie A (2001), Kopa Amerika (1991, 1993)');
 P('Javier Zanetti','zanetti','1973-08-10','Argentina','*Inter','Talleres; Banfild; Inter','RB',178,4,'Çempionlar Liqası (2010), Serie A (5)');
 P('Ángel Di María','di maria|dimaria','1988-02-14','Argentina','Rosario Sentral','Rosario Sentral; Benfika; Real Madrid; Mançester Yunayted; PSG; Yuventus; Benfika; Rosario Sentral','RW',180,'22, 7, 11','Dünya Kuboku (2022), Çempionlar Liqası (2014)');
 P('Sergio Agüero','aguero','1988-06-02','Argentina','*Barselona','Independiente; Atletico Madrid; Mançester Siti; Barselona','ST',173,'10, 16','Premyer Liqa (5), Kopa Amerika (2021)');
-P('Raúl González','raul','1977-06-27','İspaniya','*Nyu-York Kosmos','Real Madrid; Şalke; Əl-Sadd; Nyu-York Kosmos','SS',180,7,'Çempionlar Liqası (3), La Liqa (6)');
+P('Raúl González','raul','1977-06-27','İspaniya','*Nyu-York Kosmos','Real Madrid; Şalke; Əl-Sadd; Nyu-York Kosmos','SS',180,7,'Çempionlar Liqası (3), La Liqa (6), Kral Kuboku (2), İspaniya Super Kuboku (3)');
 P('David Villa','villa','1981-12-03','İspaniya','*Vissel Kobe','Sportinq Xixon; Saraqosa; Valensiya; Barselona; Atletico Madrid; Nyu-York Siti; Vissel Kobe','ST',175,7,'Dünya Kuboku (2010), Avro 2008, Çempionlar Liqası (2011)');
 P('Fernando Torres','torres','1984-03-20','İspaniya','*Sagan Tosu','Atletico Madrid; Liverpul; Çelsi; Milan; Atletico Madrid; Sagan Tosu','ST',186,9,'Dünya Kuboku (2010), Avro (2), Çempionlar Liqası (2012)');
 P('Gerard Piqué','pique','1987-02-02','İspaniya','*Barselona','Mançester Yunayted; Saraqosa (icarə); Barselona','CB',194,3,'Dünya Kuboku (2010), Çempionlar Liqası (4)');
