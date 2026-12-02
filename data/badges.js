@@ -568,5 +568,8 @@ window.BADGES = {
  "Kartalspor": "badges/user/kartalspor.png",
  "Saturn-2": "badges/user/saturn.png",
  "Giresunspor": "badges/user/giresunspor.png",
- "Altınordu": "badges/user/altinordu.png"
+ "Altınordu": "badges/user/altinordu.png",
+ "Pune City": "badges/user/pune-city.png",
+ "Kayseri Erciyesspor": "badges/user/kayseri-erciyesspor.png",
+ "QPR": "badges/user/qpr.png"
 };
