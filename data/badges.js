@@ -565,5 +565,6 @@ window.BADGES = {
  "Afyonspor": "badges/user/afyonspor.png",
  "Spartak Moskva": "badges/user/spartak-moskva.png",
  "Lokomotiv Moskva": "badges/user/lokomotiv-moskva.png",
- "Kartalspor": "badges/user/kartalspor.png"
+ "Kartalspor": "badges/user/kartalspor.png",
+ "Saturn-2": "badges/user/saturn.png"
 };
