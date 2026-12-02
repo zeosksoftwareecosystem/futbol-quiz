@@ -1,4 +1,4 @@
-/* Klub adı → emblem faylı. Mənbə: Wikipedia, football-logos.cc, 1000logos.net (şəxsi istifadə üçün). */
+/* Klub adı → emblem faylı. Mənbə: Wikipedia, football-logos.cc, 1000logos.net, brandlogos.net (şəxsi istifadə üçün). */
 window.BADGES = {
  "1860 Münhen": "badges/1860-munich.png",
  "AEK": "badges/aek-athens.png",
@@ -550,5 +550,7 @@ window.BADGES = {
  "Crvena Zvezda": "badges/1000/crvena-zvezda.png",
  "Inter": "badges/1000/inter-milan.jpg",
  "Tottenhem": "badges/1000/tottenham.png",
- "Vulverhempton": "badges/1000/wolves.jpg"
+ "Vulverhempton": "badges/1000/wolves.jpg",
+ "Oviedo": "badges/1000/real-oviedo.png",
+ "Real Oviedo": "badges/1000/real-oviedo.png"
 };
