@@ -16,7 +16,7 @@ P('Harry Kane','kane|keyn','1993-07-28','İngiltərə','Bayern','Tottenhem; Leyt
 P('Bukayo Saka','saka','2001-09-05','İngiltərə','Arsenal','Arsenal','RW',178,'87, 77, 7','Premyer Liqa (2026), İngiltərə Kuboku (2020)');
 P('Rodri','rodri hernandez','1996-06-22','İspaniya','Barselona','Vilyarreal; Atletico Madrid; Mançester Siti; Barselona','DM',191,'16','Qızıl Top (2024), Çempionlar Liqası (2023), Avro 2024, Dünya Kuboku (2026), DÇ-2026 ən yaxşı oyunçusu (Qızıl Top)');
 P('Antoine Griezmann','griezmann|qrizmann','1991-03-21','Fransa','Orlando Siti','Real Sosyedad; Atletico Madrid; Barselona; Atletico Madrid; Orlando Siti','SS',176,'7, 17, 8','Dünya Kuboku (2018), Avropa Liqası (2018)');
-P('Karim Benzema','benzema','1987-12-19','Fransa','Klubsuz (azad agent)','Lion; Real Madrid; Əl-İttihad; Əl-Hilal','ST',185,'9, 11','Qızıl Top (2022), Çempionlar Liqası (5)');
+P('Karim Benzema','benzema','1987-12-19','Fransa','*Əl-Hilal','Lion; Real Madrid; Əl-İttihad; Əl-Hilal','ST',185,'9, 11','Qızıl Top (2022), Çempionlar Liqası (5)');
 P('Sadio Mané','mane','1992-04-10','Seneqal','Əl-Nəsr','Metz; Zalsburq; Sauthempton; Liverpul; Bayern; Əl-Nəsr','LW',174,'19, 10, 17','Çempionlar Liqası (2019), Premyer Liqa (2020), Afrika Kuboku');
 P('Manuel Neuer','neuer|noyer','1986-03-27','Almaniya','Bayern','Şalke; Bayern','GK',193,1,'Dünya Kuboku (2014), Çempionlar Liqası (2013, 2020)');
 P('Joshua Kimmich','kimmich','1995-02-08','Almaniya','Bayern','Ştutqart akademiyası; RB Leypsiq; Bayern','DM',177,'32, 6','Çempionlar Liqası (2020), Bundesliqa (10)');

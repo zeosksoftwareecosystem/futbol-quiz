@@ -54,7 +54,7 @@ P('Sandro Tonali','tonali','2000-05-08','İtaliya','Tottenhem','Breşiya; Milan;
 P('Riccardo Calafiori','calafiori','2002-05-19','İtaliya','Arsenal','Roma; Cenevrə (icarə); Bazel; Bolonya; Arsenal','CB',188,33,'Premyer Liqa (2026, Arsenal), Emirates Kuboku (2024, 2025, Arsenal)');
 P('Federico Dimarco','dimarco','1997-11-10','İtaliya','Inter','Inter; Sion; Parma; Verona; Inter','LB',175,32,'Serie A (2024, 2026, Inter), İtaliya Kuboku (Inter), İtaliya Super Kuboku (Inter), Serie A ilin MVP-si (2025/26)');
 // Skandinaviya, İslandiya
-P('Christian Eriksen','eriksen','1992-02-14','Danimarka','Klubsuz (azad agent)','Ayaks; Tottenhem; Inter; Brentford; Mançester Yunayted; Volfsburq','CM',182,'23, 24, 14','Serie A (2021), İngiltərə Kuboku (2024)');
+P('Christian Eriksen','eriksen','1992-02-14','Danimarka','*Volfsburq','Ayaks; Tottenhem; Inter; Brentford; Mançester Yunayted; Volfsburq','CM',182,'23, 24, 14','Serie A (2021), İngiltərə Kuboku (2024)');
 P('Kasper Schmeichel','kasper schmeichel','1986-11-05','Danimarka','*Seltik','Mançester Siti; Notts County; Lids; Lester; Nitsa; Anderlext; Seltik','GK',189,1,'Premyer Liqa (2016), İngiltərə Kuboku (2021)');
 P('Alexander Sørloth','sorloth','1995-12-05','Norveç','Atletico Madrid','Rosenborq; Kristal Pelas; Trabzonspor (icarə); RB Leypsiq; Real Sosyedad (icarə); Vilyarreal; Atletico Madrid','ST',195,9,'Türkiyə Super Liqası qol kralı (2021)');
 // Şərqi Avropa və Balkanlar (aktiv)
@@ -108,7 +108,6 @@ P('Nicolas Jackson','nicolas jackson','2001-06-20','Seneqal','Aston Villa','Vily
 P('André-Frank Zambo Anguissa','anguissa','1995-11-16','Kamerun','Napoli','Marsel; Fulhem; Vilyarreal (icarə); Napoli','CM',184,99,'Serie A (2023, Napoli), Afrika Millətlər Kuboku üçüncü yer (2021, Kamerun)');
 P('Bryan Mbeumo','mbeumo','1999-08-07','Kamerun','Mançester Yunayted','Troa; Brentford; Mançester Yunayted','RW',171,19,'Premyer Liqa ayın oyunçusu (oktyabr 2025, Mançester Yunayted), Premyer Liqa Summer Series (2025, Mançester Yunayted)');
 P('Pape Matar Sarr','sarr|pape sarr','2002-09-14','Seneqal','Yuventus (Tottenhemdən icarə)','Metz; Tottenhem; Yuventus (icarə)','CM',184,29,'Afrika Kuboku (2022), Avropa Liqası (2025)');
-P('Idrissa Gueye','gueye|gana','1989-09-26','Seneqal','Əl-Diriyə','Lill; Aston Villa; Everton; PSG; Everton; Əl-Diriyə','DM',174,27,'Liqa 1 (2011, 2020, 2022, PSG/Lill), Fransa Kuboku (2011, 2020, 2021), Liqa Kuboku (2021, PSG), Fransa Super Kuboku (2022, PSG), Afrika Millətlər Kuboku (2021, Seneqal)');
 P('Ismaël Bennacer','bennacer','1997-12-01','Əlcəzair','Əl-Qarafa','Arsenal; Tur; Empoli; Milan; Marsel (icarə); Dinamo Zaqreb (icarə); Əl-Qarafa','DM',175,4,'Afrika Kuboku (2019, turnirin oyunçusu), Serie A (2022)');
 P('Hakim Ziyech','ziyech','1993-03-19','Mərakeş','Botafoqo','Heerenveen; Tvente; Ayaks; Çelsi; Qalatasaray; Əl-Duhail; Vidad; Botafoqo','RW',180,'22, 10','Çempionlar Liqası (2021), DÇ 4-cü yer (2022)');
 P('Yassine Bounou','bounou|bono','1991-04-05','Mərakeş','Əl-Hilal','Vidad; Atletico Madrid; Saraqosa (icarə); Jirona; Sevilya; Əl-Hilal','GK',195,'13, 37','Avropa Liqası (2020, 2023), Zamora mükafatı, DÇ 4-cü yer (2022)');
