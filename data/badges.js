@@ -552,5 +552,7 @@ window.BADGES = {
  "Tottenhem": "badges/1000/tottenham.png",
  "Vulverhempton": "badges/1000/wolves.jpg",
  "Oviedo": "badges/1000/real-oviedo.png",
- "Real Oviedo": "badges/1000/real-oviedo.png"
+ "Real Oviedo": "badges/1000/real-oviedo.png",
+ "Neftçi": "badges/fl/neftci.png",
+ "Sumqayıt": "badges/fl/sumqayit.png"
 };
