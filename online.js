@@ -8,6 +8,8 @@
   let G = null;          // yalnız hostda: oyunun tam vəziyyəti
   let lastRound = 0;
   let code = null, retryTimer = null, lostAt = 0;
+  let beatTimer = null, lastSeen = 0;  // ürək döyüntüsü: rəqibdən son mesajın vaxtı
+  let seenRound = 0;                   // qonaqda: ekranda göstərilən son tur (0 = hələ görünüş gəlməyib)
   let omode = 'hint';                 // 'hint' (İpucuları ilə) | 'career' (Karyera yolu ilə)
   const CPOINTS = [10, 5];
   const POINTS = [10, 6, 3];
@@ -43,6 +45,7 @@
     const cs1 = document.querySelector('#careerScreen .score.p1 span'); if(cs1) cs1.textContent = 'Xal';
     active = false; role = null; G = null; lastRound = 0; code = null;
     clearTimeout(retryTimer); retryTimer = null; lostAt = 0;
+    clearInterval(beatTimer); beatTimer = null; seenRound = 0;
     try{ if(conn) conn.close(); }catch(e){}
     try{ if(peer) peer.destroy(); }catch(e){}
     conn = null; peer = null;
@@ -144,6 +147,23 @@
       else hostWatch();
     });
   }
+  // Ölü bağlantını (telefon arxa planda qalanda data kanalı səssiz ölür) tap və yenidən qur
+  function dropConn(){
+    const c = conn; conn = null;
+    try{ if(c) c.close(); }catch(e){}
+    if(!lostAt) lostAt = Date.now();
+    setNet(role === 'host' ? '⚠️ Bağlantı kəsildi — rəqib qayıdana qədər gözlənilir…' : '⚠️ Bağlantı kəsildi — yenidən qoşulur…');
+    if(role === 'guest') scheduleGuestRetry(); else hostWatch();
+  }
+  function beat(){
+    if(!active || !conn || !conn.open) return;
+    if(Date.now() - lastSeen > 8000) return dropConn();
+    send(role === 'guest' ? { t: 'ping', r: seenRound } : { t: 'ping' });
+  }
+  function startBeat(){
+    lastSeen = Date.now();
+    if(!beatTimer) beatTimer = setInterval(beat, 2000);
+  }
   function hostWatch(){
     clearTimeout(retryTimer);
     retryTimer = setTimeout(() => {
@@ -167,7 +187,7 @@
   function setupGameUI(order, mode){
     if(mode) omode = mode;
     if(omode === 'career') return setupCareerUI(order);
-    active = true; lastRound = 0;
+    active = true; lastRound = 0; seenRound = 0; startBeat();
     state = {
       mode: 'single', online: true,
       players: order.map(n => PLAYERS.find(p => p.name === n)).filter(Boolean),
@@ -185,7 +205,7 @@
   }
 
   function setupCareerUI(order){
-    active = true; lastRound = 0;
+    active = true; lastRound = 0; seenRound = 0; startBeat();
     state = { mode: 'career', online: true, players: order.map(n => PLAYERS.find(p => p.name === n)).filter(Boolean), scores: [0,0], history: [] };
     $('cTotal').textContent = state.players.length;
     // ikinci xal qutusu (rəqib)
@@ -200,6 +220,7 @@
   function renderCareer(v){
     const me = role === 'host' ? 0 : 1;
     const p = state.players[v.round - 1];
+    seenRound = v.round;
     $('cRound').textContent = v.round;
     $('cScore').textContent = v.scores[me]; const s2 = $('cScore2'); if(s2) s2.textContent = v.scores[1 - me];
     if(v.round !== lastRound){ lastRound = v.round; window.careerRenderPath && careerRenderPath(p); $('cIn').value = ''; }
@@ -226,7 +247,7 @@
 
   function render(v){
     if(v.mode === 'career') return renderCareer(v);
-    state.currentRound = v.round;
+    state.currentRound = v.round; seenRound = v.round;
     state.currentPlayer = state.players[v.round - 1];
     state.scores = v.scores;
     $('roundNum').textContent = v.round;
@@ -344,18 +365,24 @@
     pushViews();
   }
 
-  function doAct(a, text){ if(role === 'host') act(0, a, text); else send({ t: 'act', a, text }); }
+  // Qonaq hərəkəti hansı turda göndərildiyini də yazır; host yalnız eyni turdakı hərəkəti qəbul edir
+  function doAct(a, text){ if(role === 'host') act(0, a, text); else send({ t: 'act', a, text, r: seenRound }); }
 
   function onMessage(m){
     if(!m || !m.t) return;
+    lastSeen = Date.now();
     if(m.t === 'bye'){ const was = active; cleanup(true); if(was){ alert('Rəqib oyundan çıxdı.'); showScreen('startScreen'); } return; }
-    if(m.t === 'hello') return;
+    if(m.t === 'hello' || m.t === 'ping') {
+      // qonaq ekranı köhnə turdadırsa (görünüş itib) host yenidən göndərir
+      if(m.t === 'ping' && role === 'host' && G && m.r !== G.round){ if(!m.r) send({ t: 'start', order: G.order, mode: G.mode || 'hint' }); pushViews(); }
+      return;
+    }
     if(role === 'guest'){
       if(m.t === 'start') setupGameUI(m.order, m.mode || 'hint');
       else if(m.t === 'view' && active) render(m.v);
       else if(m.t === 'end') showEnd(m);
     } else if(role === 'host'){
-      if(m.t === 'act') act(1, m.a, m.text);
+      if(m.t === 'act'){ if(G && m.r === G.round) act(1, m.a, m.text); pushViews(); }
       else if(m.t === 'again') hostNewGame();
     }
   }
