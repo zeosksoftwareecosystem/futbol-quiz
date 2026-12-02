@@ -1,4 +1,4 @@
-/* Klub adı → emblem faylı. Mənbə: Wikipedia, football-logos.cc, 1000logos.net, brandlogos.net (şəxsi istifadə üçün). */
+/* Klub adı → emblem faylı. Mənbə: Wikipedia, football-logos.cc, 1000logos.net, brandlogos.net, şəxsi yükləmələr (şəxsi istifadə üçün). */
 window.BADGES = {
  "1860 Münhen": "badges/1860-munich.png",
  "AEK": "badges/aek-athens.png",
@@ -557,5 +557,8 @@ window.BADGES = {
  "Sumqayıt": "badges/fl/sumqayit.png",
  "Altay": "badges/fl/altay-sk.png",
  "Kasımpaşa": "badges/fl/kasimpasa.png",
- "Manisaspor": "badges/fl/manisa.png"
+ "Manisaspor": "badges/fl/manisa.png",
+ "Xəzər Lənkəran": "badges/user/khazar-lankaran.png",
+ "Keşlə": "badges/user/keshla.png",
+ "Şəmkir": "badges/user/shamkir.png"
 };
