@@ -129,7 +129,7 @@ P('Takehiro Tomiyasu','tomiyasu','1998-11-05','Yaponiya','Kristal Pelas','Avispa
 P('Daichi Kamada','kamada','1996-08-05','Yaponiya','Kristal Pelas','Saqan Tosu; Ayntraxt Frankfurt; Latsio; Kristal Pelas','AM',184,18,'Avropa Liqası (2022), İngiltərə Kuboku (2025)');
 P('Kim Min-jae','kim min jae','1996-11-15','Cənubi Koreya','Bayern','Gyeongju; Jeonbuk; Beijing Guoan; Fənərbaxça; Napoli; Bayern','CB',190,'3, 4','Serie A (2023, ən yaxşı müdafiəçi), Bundesliqa (2025)');
 P('Lee Kang-in','lee kang in','2001-02-19','Cənubi Koreya','Atletico Madrid','Valensiya; Mayorka; PSG; Atletico Madrid','AM',173,19,'Liqa 1 (2025, PSG), Fransa Kuboku (2025, PSG), Çempionlar Liqası (2025, PSG), Fransa Super Kuboku (2025, PSG)');
-P('Hwang Hee-chan','hwang hee chan','1996-01-26','Cənubi Koreya','Vulverhempton','Pohang; Zalsburq; RB Leypsiq; Vulverhempton','ST',177,11,'Asiya Oyunları qızılı (2018, Cənubi Koreya)');
+P('Hwang Hee-chan','hwang hee chan','1996-01-26','Cənubi Koreya','Şalke','Vulverhempton; Şalke','ST',177,11,'Asiya Oyunları qızılı (2018, Cənubi Koreya)');
 // Orta Asiya, İran, Ərəb
 P('Eldor Shomurodov','shomurodov|şomurodov','1995-06-29','Özbəkistan','Başakşehir','Bunyodkor; Rostov; Cenoa; Roma; Speziya (icarə); Kalyari (icarə); Başakşehir','ST',190,'','Konfrans Liqası (2022, Roma)');
 P('Mehdi Taremi','taremi','1992-07-18','İran','Əl-Vasl','Persepolis; Əl-Qarafa; Rio Ave; Porto; Inter; Olimpiakos; Əl-Vasl','ST',187,'9, 99','Portuqaliya çempionu, Portuqaliya liqası qol kralı (2023)');
