@@ -560,5 +560,10 @@ window.BADGES = {
  "Manisaspor": "badges/fl/manisa.png",
  "Xəzər Lənkəran": "badges/user/khazar-lankaran.png",
  "Keşlə": "badges/user/keshla.png",
- "Şəmkir": "badges/user/shamkir.png"
+ "Şəmkir": "badges/user/shamkir.png",
+ "Siirt Jetpa": "badges/user/siirt-jetpa.png",
+ "Afyonspor": "badges/user/afyonspor.png",
+ "Spartak Moskva": "badges/user/spartak-moskva.png",
+ "Lokomotiv Moskva": "badges/user/lokomotiv-moskva.png",
+ "Kartalspor": "badges/user/kartalspor.png"
 };
