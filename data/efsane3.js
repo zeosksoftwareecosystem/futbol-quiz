@@ -87,7 +87,6 @@ P('Wilfried Zaha','zaha','1992-11-10','Kot-d’İvuar','Klubsuz (azad agent)','K
 P('Mohamed Elneny','elneny','1992-07-11','Misir','Levadiakos','Əl-Mokawloon; Bazel; Arsenal; Beşiktaş (icarə); Əl-Cəzirə; Levadiakos','DM',180,25,'FA Kuboku (2017, Arsenal), İngiltərə Community Shield (2017, Arsenal)');
 P('Trezeguet','mahmoud trezeguet','1994-10-01','Misir','Əl-Əhli (Qahirə)','Əl-Əhli; Anderlext; Muskron; Kasımpaşa; Aston Villa; Trabzonspor; Əl-Rəyyan; Əl-Əhli','RW',179,'','Türkiyə Super Liqası (2022, Trabzonspor)');
 P('Saïd Benrahma','benrahma','1995-08-10','Əlcəzair','Neom','Nitsa; Brentford; Vest Hem; Lion; Neom','LW',172,'','Konfrans Liqası (2023, West Ham)');
-P('Seydou Keita','seydou keita','1980-01-16','Mali','*Əl-Arabi','Marsel; Lorian; Lans; Sevilya; Barselona; Dalyan Aerbin; Valensiya; Roma; Əl-Cəyş; Kasımpaşa; Əl-Arabi','DM',183,15,'Çempionlar Liqası (2009, Barselona), La Liqa (2009, 2010, Barselona), Kral Kuboku (2009, 2010, Barselona)');
 P('Frédéric Kanouté','kanoute','1977-09-02','Mali','*Beijing Guoan','Lion; Vest Hem; Tottenhem; Sevilya; Beijing Guoan','ST',192,12,'UEFA Kuboku (2006, 2007), Afrika ilin futbolçusu (2007)');
 P('Kolo Touré','kolo toure','1981-03-19','Kot-d’İvuar','*Seltik','ASEK Mimoza; Arsenal; Mançester Siti; Liverpul; Seltik','CB',183,28,'Premyer Liqa (2004, 2012), Afrika Kuboku (2015)');
 // Asiya, Avstraliya
